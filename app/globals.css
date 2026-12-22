@@ -1,0 +1,657 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   NORA — Design tokens
+   Obsidian & emerald foundations, ivory paper, champagne gold accents.
+------------------------------------------------------------------- */
+@theme inline {
+  --color-obsidian: #041a12;
+  --color-primary: #082c1f;
+  --color-surface: #0e3a2a;
+  --color-ivory: #f7f3ea;
+  --color-ivory-muted: #d8d2c5;
+  --color-gold-light: #f4d994;
+  --color-gold: #d8b05c;
+  --color-gold-deep: #a47b32;
+  /* Darker gold reserved for small text on ivory surfaces (5.6:1 contrast). */
+  --color-gold-ink: #7d5b22;
+  --color-error: #e7a58f;
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia,
+    "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", ui-sans-serif,
+    system-ui, -apple-system, sans-serif;
+
+  --radius-card: 20px;
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-editorial: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@theme {
+  --animate-marquee: marquee 46s linear infinite;
+  --animate-spin-slow: spin-slow 38s linear infinite;
+  --animate-float: float 8s ease-in-out infinite;
+  --animate-pulse-soft: pulse-soft 2.6s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(216, 176, 92, 0.45);
+  }
+  50% {
+    opacity: 0.75;
+    box-shadow: 0 0 0 6px rgba(216, 176, 92, 0);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------- */
+@layer base {
+  :root {
+    color-scheme: dark;
+    --hairline-gold: rgba(216, 176, 92, 0.28);
+    --selection-gold: #d8b05c;
+  }
+
+  * {
+    border-color: var(--hairline-gold);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    /* Clears the fixed TopBar + Navbar (about 116px on desktop). */
+    scroll-padding-top: 7.75rem;
+    background-color: var(--color-obsidian);
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  html.lenis {
+    scroll-behavior: auto !important;
+  }
+
+  body {
+    min-height: 100svh;
+    overflow-x: clip;
+    background-color: var(--color-obsidian);
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-synthesis-weight: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.018em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-light);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: none;
+  }
+
+  ::selection {
+    background: var(--selection-gold);
+    color: var(--color-obsidian);
+    text-shadow: none;
+  }
+
+  ::-moz-selection {
+    background: var(--selection-gold);
+    color: var(--color-obsidian);
+    text-shadow: none;
+  }
+
+  img {
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Scrollbar
+------------------------------------------------------------------- */
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #041a12;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1d4938;
+    border: 3px solid #041a12;
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #d8b05c;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Components
+------------------------------------------------------------------- */
+@layer components {
+  .lux-label {
+    display: block;
+    margin-bottom: 0.55rem;
+    font-family: var(--font-sans);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--color-gold-light);
+  }
+
+  .lux-input {
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid rgba(216, 176, 92, 0.28);
+    border-radius: 0;
+    background-color: transparent;
+    padding: 0.7rem 0 0.8rem;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--color-ivory);
+    transition:
+      border-color 0.35s var(--ease-luxury),
+      background-color 0.35s var(--ease-luxury);
+  }
+
+  .lux-input::placeholder {
+    color: rgba(216, 210, 197, 0.42);
+  }
+
+  .lux-input:hover {
+    border-color: rgba(216, 176, 92, 0.55);
+  }
+
+  .lux-input:focus {
+    border-color: var(--color-gold-light);
+    background-color: rgba(216, 176, 92, 0.035);
+  }
+
+  .lux-input[aria-invalid="true"] {
+    border-color: var(--color-error);
+  }
+
+  .lux-input option {
+    background-color: #0e3a2a;
+    color: #f7f3ea;
+  }
+
+  .lux-input:-webkit-autofill,
+  .lux-input:-webkit-autofill:hover,
+  .lux-input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--color-ivory);
+    caret-color: var(--color-gold-light);
+    -webkit-box-shadow: 0 0 0 1000px #0e3a2a inset;
+    transition: background-color 9999s ease-in-out 0s;
+  }
+
+  .lux-input[type="date"] {
+    color-scheme: dark;
+  }
+
+  /* Light form fields used inside the ivory concierge card */
+  .lux-form-label {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: rgba(4, 26, 18, 0.62);
+  }
+
+  .lux-field {
+    width: 100%;
+    min-height: 48px;
+    border: 1px solid rgba(4, 26, 18, 0.16);
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.55);
+    padding: 0.78rem 0.95rem;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-obsidian);
+    transition:
+      border-color 0.3s var(--ease-luxury),
+      background-color 0.3s var(--ease-luxury),
+      box-shadow 0.3s var(--ease-luxury);
+  }
+
+  .lux-field::placeholder {
+    color: rgba(4, 26, 18, 0.38);
+    font-weight: 300;
+  }
+
+  .lux-field:hover {
+    border-color: rgba(164, 123, 50, 0.55);
+  }
+
+  .lux-field:focus {
+    outline: none;
+    border-color: var(--color-gold-deep);
+    background-color: #fffdf8;
+    box-shadow: 0 0 0 3px rgba(216, 176, 92, 0.3);
+  }
+
+  .lux-field[aria-invalid="true"] {
+    border-color: #9a3b2c;
+    box-shadow: 0 0 0 3px rgba(154, 59, 44, 0.12);
+  }
+
+  .lux-field option {
+    background-color: #fffdf8;
+    color: var(--color-obsidian);
+  }
+
+  .lux-field[type="date"] {
+    color-scheme: light;
+  }
+
+  .lux-field:-webkit-autofill,
+  .lux-field:-webkit-autofill:hover,
+  .lux-field:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--color-obsidian);
+    caret-color: var(--color-gold-deep);
+    -webkit-box-shadow: 0 0 0 1000px #fffdf8 inset;
+    transition: background-color 9999s ease-in-out 0s;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Utilities — grain, gold hairlines, editorial helpers
+------------------------------------------------------------------- */
+@layer utilities {
+  /* Subtle film grain. Apply to a positioned section, card, or image wrapper.
+     Position is deliberately not set here so utilities like `fixed` or
+     `absolute` on the same element are never overridden. */
+  .grain {
+    isolation: isolate;
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0.065;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.68'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    background-repeat: repeat;
+    mix-blend-mode: overlay;
+  }
+
+  .grain-light::after {
+    opacity: 0.04;
+    mix-blend-mode: multiply;
+  }
+
+  /* Global overlay applied once at the root. */
+  .grain-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    pointer-events: none;
+    opacity: 0.055;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.68'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+    background-repeat: repeat;
+    mix-blend-mode: overlay;
+  }
+
+  /* Gold hairline family — rgba(216, 176, 92, 0.28) */
+  .hairline-gold {
+    border: 1px solid rgba(216, 176, 92, 0.28);
+  }
+
+  .hairline-gold-t {
+    border-top: 1px solid rgba(216, 176, 92, 0.28);
+  }
+
+  .hairline-gold-b {
+    border-bottom: 1px solid rgba(216, 176, 92, 0.28);
+  }
+
+  .hairline-gold-l {
+    border-left: 1px solid rgba(216, 176, 92, 0.28);
+  }
+
+  .hairline-gold-r {
+    border-right: 1px solid rgba(216, 176, 92, 0.28);
+  }
+
+  .hairline-ink {
+    border: 1px solid rgba(4, 26, 18, 0.12);
+  }
+
+  .text-gradient-gold {
+    background-image: linear-gradient(
+      105deg,
+      #f4d994 0%,
+      #d8b05c 48%,
+      #a47b32 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* EditorialImage: grayscale-to-colour reveal on hover-capable devices. */
+  .editorial-image .editorial-image__img {
+    will-change: transform, filter;
+  }
+
+  @media (hover: hover) {
+    .editorial-image .editorial-image__img {
+      filter: grayscale(0.92) contrast(1.02);
+    }
+
+    .editorial-image:hover .editorial-image__img,
+    .group:hover .editorial-image__img,
+    .group:focus-within .editorial-image__img {
+      filter: grayscale(0) contrast(1);
+      transform: scale(1.035);
+    }
+  }
+
+  /* The NORA Standard: keep the intro in view only when it fully fits below
+     the fixed header, so shorter laptops never lose the bottom of the panel. */
+  @media (min-width: 1024px) and (min-height: 900px) {
+    .standard-sticky {
+      position: sticky;
+      top: 9.5rem;
+    }
+  }
+
+  .glass-emerald {
+    background-color: rgba(4, 26, 18, 0.72);
+    -webkit-backdrop-filter: blur(20px) saturate(125%);
+    backdrop-filter: blur(20px) saturate(125%);
+  }
+
+  .bg-radial-emerald {
+    background-image:
+      radial-gradient(
+        ellipse 60% 55% at 18% 18%,
+        rgba(14, 58, 42, 0.85) 0%,
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 50% 50% at 88% 78%,
+        rgba(216, 176, 92, 0.08) 0%,
+        transparent 70%
+      );
+  }
+
+  .bg-grid-hairline {
+    background-image:
+      linear-gradient(to right, rgba(216, 176, 92, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(216, 176, 92, 0.07) 1px, transparent 1px);
+    background-size: 96px 96px;
+  }
+
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .text-shadow-lux {
+    text-shadow: 0 2px 32px rgba(4, 26, 18, 0.45);
+  }
+
+  /* Animated underline for editorial links */
+  .link-underline {
+    background-image: linear-gradient(
+      currentColor,
+      currentColor
+    );
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    transition: background-size 0.5s var(--ease-luxury);
+    padding-bottom: 0.15em;
+  }
+
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 46s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Scroll-triggered CSS reveal fallback for non-motion content */
+  .animate-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animate-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animate-delay-300 {
+    animation-delay: 300ms;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Custom gold magnetic cursor — only active on fine pointers when
+   motion is welcome (the class is added by GoldCursor at runtime).
+------------------------------------------------------------------- */
+html.has-gold-cursor,
+html.has-gold-cursor * {
+  cursor: none !important;
+}
+
+html.has-gold-cursor :is(input, textarea) {
+  cursor: text !important;
+}
+
+html.has-gold-cursor select {
+  cursor: pointer !important;
+}
+
+.gold-cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 190;
+  width: 560px;
+  height: 560px;
+  margin-top: -280px;
+  margin-left: -280px;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(216, 176, 92, 0.17) 0%,
+    rgba(216, 176, 92, 0.075) 30%,
+    rgba(216, 176, 92, 0.025) 54%,
+    transparent 72%
+  );
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+.gold-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 220;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(244, 217, 148, 0.82);
+  background-color: rgba(216, 176, 92, 0.04);
+  box-shadow:
+    0 0 18px rgba(216, 176, 92, 0.18),
+    inset 0 0 10px rgba(216, 176, 92, 0.06);
+  translate: -50% -50%;
+  pointer-events: none;
+  will-change: transform, width, height;
+}
+
+.gold-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 221;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: var(--color-gold-light);
+  box-shadow: 0 0 12px rgba(244, 217, 148, 0.85);
+  translate: -50% -50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ------------------------------------------------------------------
+   Reduced motion
+------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Keep gold lettering legible when the OS forces its own colour palette. */
+@media (forced-colors: active) {
+  .text-gradient-gold {
+    background-image: none;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
+}
