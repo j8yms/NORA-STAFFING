@@ -17,8 +17,9 @@ function publicFileExists(publicPath: string) {
  * Checks whether the optional brand drop-ins exist in /public/brand so the
  * site can show designed fallbacks without ever requesting a missing file.
  *
- * Brand representation rule (intentional): NORA serves African households and
- * places African domestic professionals. Use local /public/brand assets or the
+ * Brand representation rule (intentional): NORA is based in Nairobi, Kenya and
+ * serves Kenyan households with locally vetted domestic professionals. Use
+ * local /public/brand assets or the
  * built-in emerald/gold fallback panels for imagery. Do NOT use default
  * Caucasian/Western stock photos as stand-ins.
  */

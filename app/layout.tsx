@@ -23,9 +23,9 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const title = "NORA ? Private Domestic Staffing in Kenya & Across Africa";
+const title = "NORA — Private Domestic Staffing in Nairobi, Kenya";
 const description =
-  "NORA is a Kenya-based private domestic staffing agency serving households across Kenya and Africa with rigorously vetted nannies, housegirls (domestic assistants) and caregivers. Curated shortlists in 48?72 hours, discreet service and a 90-day placement guarantee.";
+  "NORA is a Nairobi, Kenya-based private domestic staffing agency connecting Kenyan households with rigorously vetted nannies, housegirls, and caregivers — placed with discretion, warmth, and the dignity every professional deserves.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://norastaffing.com"),
@@ -41,9 +41,9 @@ export const metadata: Metadata = {
     "housegirl agency Kenya",
     "caregiver agency Kenya",
     "domestic assistant Kenya",
-    "African domestic staffing",
+    "Kenyan domestic staffing",
     "household staff Nairobi",
-    "private domestic staffing Africa",
+    "private domestic staffing Kenya",
   ],
   authors: [{ name: "NORA Domestic Staffing Agency" }],
   creator: "NORA Domestic Staffing Agency",
@@ -56,10 +56,10 @@ export const metadata: Metadata = {
     description,
     images: [
       {
-        url: "/brand/nora-office.jpg",
-        width: 1200,
-        height: 1200,
-        alt: "NORA domestic staffing office in Nairobi, Kenya ? a calm and welcoming consultation space",
+        url: "/images/nora/consultation-handshake.jpg",
+        width: 1536,
+        height: 1024,
+        alt: "NORA consultant greeting a client beneath the authentic NORA wall sign in Nairobi, Kenya",
       },
     ],
   },
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: ["/brand/nora-office.jpg"],
+    images: ["/images/nora/consultation-handshake.jpg"],
   },
   robots: {
     index: true,

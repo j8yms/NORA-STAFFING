@@ -17,7 +17,7 @@ type StandardProps = {
 const processStepImages = [
   {
     src: "/images/nora/consultation-handshake.jpg",
-    alt: "NORA consultant shaking hands with a client in the Nairobi office",
+    alt: "NORA consultant greeting a client beneath the authentic NORA wall sign in Nairobi",
     position: "object-[center_30%]",
   },
   {
@@ -120,7 +120,7 @@ export function Standard({ officeImageUrl = null }: StandardProps) {
                 <figure className="group">
                   <EditorialImage
                     src={officeImageUrl ?? "/images/nora/consultation-handshake.jpg"}
-                    alt="NORA consultant and client shaking hands in the Nairobi consultation office"
+                    alt="NORA consultant greeting a client beneath the authentic NORA wall sign in the Nairobi office"
                     label="Private consultations · By appointment"
                     sizes="(min-width: 1024px) 38vw, 100vw"
                     overlay="emerald"

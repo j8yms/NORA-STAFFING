@@ -133,7 +133,7 @@ export function Audiences() {
               <div className="relative z-10 -mx-7 -mt-7 mb-8 overflow-hidden rounded-t-[20px] sm:-mx-9 sm:-mt-9 lg:-mx-11 lg:-mt-11">
                 <EditorialImage
                   src="/images/nora/consultation-handshake.jpg"
-                  alt="NORA consultant shaking hands with a client in Nairobi, Kenya"
+                  alt="NORA consultant greeting a client beneath the authentic NORA wall sign in Nairobi, Kenya"
                   sizes="(min-width: 1024px) 45vw, 100vw"
                   overlay="emerald"
                   imageClassName="object-[center_30%]"

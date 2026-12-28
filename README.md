@@ -72,7 +72,9 @@ npm run start
 
 Final NORA photography lives in `public/images/nora/` (11 images served via `next/image` with `fill`, `object-cover`, role-specific `object-position` and tuned `sizes`/`deviceSizes`) and is used across Hero, Services, Why NORA, The NORA Standard, and Dual Audience panels.
 
-Drop optional brand assets into public/brand/:
+The authentic NORA logo (`public/brand/nora-logo.png`) and cropped illustrated nanny-and-child shelter emblem (`public/brand/nora-emblem.png`) are tracked in Git and used in the navbar, hero shelter frame, and footer.
+
+Additional optional brand assets can be dropped into public/brand/:
 
 - public/brand/nora-logo.png
 - public/brand/nora-office.jpg

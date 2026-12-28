@@ -17,7 +17,7 @@ const structuredData = {
   name: siteConfig.legalName,
   alternateName: "NORA",
   description:
-    "NORA is an Africa-based private domestic staffing agency connecting African households with rigorously vetted nannies, housegirls (domestic assistants) and caregivers. Curated shortlists in 48–72 hours, discreet service and a 90-day placement guarantee.",
+    "NORA is a Nairobi, Kenya-based private domestic staffing agency connecting Kenyan households with rigorously vetted nannies, housegirls, and caregivers — placed with discretion, warmth, and the dignity every professional deserves.",
   url: "https://norastaffing.com",
   email: siteConfig.email,
   telephone: siteConfig.phone,
@@ -33,7 +33,7 @@ const structuredData = {
     name: area,
   })),
   knowsAbout: [
-    "Nanny placement in Africa",
+    "Nanny placement in Nairobi, Kenya",
     "Housegirl placement",
     "Domestic assistant placement",
     "Caregiver and elder support placement",
@@ -44,19 +44,19 @@ const structuredData = {
       "@type": "Offer",
       name: "Nanny placement",
       description:
-        "Vetted nanny and childcare placements for African households.",
+        "Vetted nanny and childcare placements for Kenyan households.",
     },
     {
       "@type": "Offer",
       name: "Housegirl placement",
       description:
-        "Vetted housegirl and domestic assistant placements for African households.",
+        "Vetted housegirl and domestic assistant placements for Kenyan households.",
     },
     {
       "@type": "Offer",
       name: "Caregiver placement",
       description:
-        "Vetted caregiver and elder support placements for African households.",
+        "Vetted caregiver and elder support placements for Kenyan households.",
     },
   ],
 };

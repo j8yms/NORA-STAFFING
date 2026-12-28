@@ -1,7 +1,7 @@
 ﻿/* ------------------------------------------------------------------
    NORA — Site content
-   Copy is written for NORA Domestic Staffing Agency: an Africa-based
-   private domestic staffing agency serving African households.
+   Copy is written for NORA Domestic Staffing Agency: a Nairobi, Kenya-based
+   private domestic staffing agency serving Kenyan households.
 ------------------------------------------------------------------- */
 
 import { siteConfig } from "./config";
@@ -102,7 +102,7 @@ export const trustCards: TrustCard[] = [
     metricSuffix: "%",
     title: "Vetted, not simply screened.",
     description:
-      "Every NORA professional is carefully assessed before being introduced to an African household. We check the details that matter — so you can welcome someone in with confidence.",
+      "Every NORA professional is carefully assessed before being introduced to a Kenyan household. We check the details that matter — so you can welcome someone in with confidence.",
     points: [
       "Identity & right-to-work verification",
       "Background checks and honest reference calls",

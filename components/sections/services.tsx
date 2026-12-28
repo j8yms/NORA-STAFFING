@@ -67,7 +67,7 @@ export function Services() {
             <Reveal delay={0.12}>
               <p className="max-w-[28rem] font-sans text-[15px] font-light leading-[1.85] text-ivory-muted/80 lg:ml-auto">
                 Three essential roles, placed with care. From childcare to home
-                support and elder care, we connect African households with
+                support and elder care, we connect Kenyan households with
                 trusted professionals — with dignity for everyone involved.
               </p>
             </Reveal>

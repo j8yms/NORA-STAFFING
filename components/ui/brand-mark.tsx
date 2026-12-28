@@ -4,8 +4,8 @@ import { GoldText } from "@/components/ui/gold-text";
 
 type BrandMarkProps = {
   /**
-   * Resolved URL for the optional /brand/nora-logo.png drop-in.
-   * When absent, the typographic lockup is shown instead.
+   * Resolved URL for /brand/nora-logo.png. When present, the authentic
+   * illustrated NORA emblem accompanies the prominent wordmark.
    */
   logoUrl?: string | null;
   className?: string;
@@ -13,61 +13,59 @@ type BrandMarkProps = {
 };
 
 const frameSize: Record<NonNullable<BrandMarkProps["size"]>, string> = {
-  sm: "h-9 w-[126px]",
-  md: "h-10 w-[124px] sm:h-11 sm:w-[164px]",
-  lg: "h-16 w-[232px]",
+  sm: "h-11 w-[88px]",
+  md: "h-11 w-[88px] sm:h-14 sm:w-28",
+  lg: "h-16 w-32 sm:h-20 sm:w-40",
 };
 
 const wordSize: Record<NonNullable<BrandMarkProps["size"]>, string> = {
-  sm: "text-[1.35rem]",
-  md: "text-[1.35rem] sm:text-[1.65rem]",
-  lg: "text-[2.35rem]",
+  sm: "text-[1.65rem]",
+  md: "text-[2rem] sm:text-[2.6rem]",
+  lg: "text-[2.6rem] sm:text-[3.1rem]",
 };
 
 const labelSize: Record<NonNullable<BrandMarkProps["size"]>, string> = {
-  sm: "text-[5.5px] tracking-[0.22em]",
-  md: "text-[5.5px] tracking-[0.2em] sm:text-[7.5px] sm:tracking-[0.28em]",
-  lg: "text-[8.5px] tracking-[0.26em] sm:text-[9.5px] sm:tracking-[0.28em]",
+  sm: "text-[6px] tracking-[0.22em]",
+  md: "text-[6.5px] tracking-[0.22em] sm:text-[8px] sm:tracking-[0.26em]",
+  lg: "text-[8px] tracking-[0.24em] sm:text-[9.5px] sm:tracking-[0.28em]",
 };
 
 /**
- * NORA's brand lockup. Shows the supplied logo inside a gold-hairline frame
- * when present; otherwise falls back to the crisp typographic wordmark.
+ * NORA's primary brand lockup: the authentic illustrated nanny-and-child
+ * shelter emblem paired with a dominant gold NORA wordmark.
  */
 export function BrandMark({
   logoUrl = null,
   className = "",
   size = "md",
 }: BrandMarkProps) {
-  if (logoUrl) {
-    return (
-      <span
-        className={`relative inline-flex shrink-0 items-center overflow-hidden rounded-[12px] border border-[rgba(216,176,92,0.45)] bg-obsidian/40 shadow-[inset_0_1px_0_rgba(244,217,148,0.1)] ${frameSize[size]} ${className}`}
-      >
-        <Image
-          src={logoUrl}
-          alt="NORA Domestic Staffing Agency"
-          fill
-          unoptimized
-          sizes="232px"
-          priority
-          className="object-contain object-left p-1.5"
-        />
-      </span>
-    );
-  }
-
   return (
-    <span className={`inline-flex shrink-0 flex-col items-start ${className}`}>
-      <GoldText
-        className={`font-display font-semibold leading-none tracking-[0.22em] drop-shadow-[0_0_20px_rgba(216,176,92,0.2)] ${wordSize[size]}`}
-      >
-        NORA
-      </GoldText>
-      <span
-        className={`mt-1.5 whitespace-nowrap font-sans font-medium uppercase leading-none text-ivory-muted/85 ${labelSize[size]}`}
-      >
-        Domestic Staffing Agency
+    <span className={`inline-flex shrink-0 items-center gap-2.5 sm:gap-3 ${className}`}>
+      {logoUrl ? (
+        <span
+          className={`relative inline-flex shrink-0 items-center overflow-hidden rounded-[10px] border border-[rgba(216,176,92,0.5)] bg-[#012200] shadow-[0_12px_30px_-16px_rgba(216,176,92,0.5),inset_0_1px_0_rgba(244,217,148,0.16)] ${frameSize[size]}`}
+        >
+          <Image
+            src="/brand/nora-emblem.png"
+            alt="NORA illustrated emblem: a nanny holding a child under a gold shelter roof"
+            fill
+            sizes={size === "lg" ? "160px" : "112px"}
+            priority
+            className="object-contain object-center p-1"
+          />
+        </span>
+      ) : null}
+      <span className="inline-flex flex-col items-start">
+        <GoldText
+          className={`font-display font-semibold leading-none tracking-[0.16em] drop-shadow-[0_0_22px_rgba(216,176,92,0.24)] ${wordSize[size]}`}
+        >
+          NORA
+        </GoldText>
+        <span
+          className={`mt-1.5 whitespace-nowrap font-sans font-medium uppercase leading-none text-ivory-muted/85 ${labelSize[size]}`}
+        >
+          Domestic Staffing Agency
+        </span>
       </span>
     </span>
   );

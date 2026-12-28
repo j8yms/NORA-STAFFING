@@ -57,7 +57,8 @@ export function Footer({ logoUrl = null }: FooterProps) {
               The art of being at home.
             </p>
             <p className="mt-4 max-w-[25rem] font-sans text-[13.5px] font-light leading-[1.85] text-ivory-muted/70">
-              Private domestic staffing for African households. We place
+              Private domestic staffing for Kenyan households. Based in Nairobi,
+              we place
               rigorously vetted nannies, housegirls and caregivers — with
               discretion, warmth and a 90-day placement guarantee.
             </p>
@@ -109,7 +110,7 @@ export function Footer({ logoUrl = null }: FooterProps) {
             </ul>
             <p className="mt-3 font-sans text-[11.5px] font-light leading-[1.75] text-ivory-muted/70">
               We place trusted nannies, housegirls (domestic assistants) and
-              caregivers for homes across Africa.
+              caregivers for homes across Kenya.
             </p>
           </nav>
 

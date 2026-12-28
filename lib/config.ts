@@ -40,7 +40,7 @@ export const siteConfig = {
     defaultPlaceholder: "e.g., Westlands, Nairobi",
   },
   offices: ["Nairobi", "Across Kenya"],
-  areaServed: [country, "East Africa", "Africa"],
+  areaServed: ["Nairobi", country, "Across Kenya"],
   /**
    * WhatsApp number in E.164 digits (no "+" or spaces).
    * Default is the live NORA Kenya line; env override supported.

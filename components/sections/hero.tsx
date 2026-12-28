@@ -80,6 +80,51 @@ const rolePortraits: Record<
   },
 };
 
+/** Signature illustrated NORA portrait inside a gold-hairline shelter roofline. */
+function ShelterEmblem({ className = "" }: { className?: string }) {
+  return (
+    <div
+      className={`relative overflow-hidden rounded-[20px] border border-[rgba(216,176,92,0.5)] bg-[#012200] shadow-[0_38px_80px_-36px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(244,217,148,0.16)] ${className}`}
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 400 120"
+        fill="none"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[52px] w-full sm:h-[66px]"
+      >
+        <path
+          d="M0 120 L200 8 L400 120"
+          stroke="#D8B05C"
+          strokeOpacity="0.65"
+          strokeWidth="1"
+        />
+        <path
+          d="M22 120 L200 26 L378 120"
+          stroke="#F4D994"
+          strokeOpacity="0.25"
+          strokeWidth="0.7"
+        />
+      </svg>
+      <Image
+        src="/brand/nora-emblem.png"
+        alt="NORA illustrated emblem: a nanny holding a child beneath a gold shelter house roof"
+        fill
+        priority
+        sizes="(min-width: 1024px) 440px, (min-width: 640px) 640px, 100vw"
+        className="object-contain object-center p-3 sm:p-4"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-10 bg-[linear-gradient(to_top,rgba(1,34,0,0.9)_0%,transparent_100%)]"
+      />
+      <p className="absolute inset-x-0 bottom-2.5 z-20 text-center font-sans text-[8px] font-medium uppercase tracking-[0.24em] text-gold-light/90">
+        Nairobi · Kenya
+      </p>
+    </div>
+  );
+}
+
 export function Hero() {
   const [activeId, setActiveId] = useState<HeroRoleId>("caregiver");
   const activeRole = heroRoles.find((role) => role.id === activeId) ?? heroRoles[0];
@@ -90,7 +135,7 @@ export function Hero() {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="grain relative isolate min-h-[92vh] overflow-hidden bg-primary pt-[122px] text-ivory sm:pt-[130px] lg:pt-[138px]"
+      className="grain relative isolate min-h-[92vh] overflow-hidden bg-primary pt-[136px] text-ivory sm:pt-[146px] lg:pt-[156px]"
     >
       {/* Atmosphere: deep emerald with a warm gold spotlight */}
       <div
@@ -107,7 +152,7 @@ export function Hero() {
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-[5vw] left-1/2 -translate-x-1/2 select-none whitespace-nowrap font-display text-[27vw] font-medium leading-none tracking-[0.08em] text-ivory/[0.022]"
+        className="pointer-events-none absolute -bottom-[5vw] left-1/2 -translate-x-1/2 select-none whitespace-nowrap font-display text-[27vw] font-medium leading-none tracking-[0.08em] text-ivory/[0.04]"
       >
         NORA
       </span>
@@ -139,7 +184,7 @@ export function Hero() {
 
           <h1
             id="hero-heading"
-            className="mt-7 font-display text-[clamp(3.05rem,13.5vw,4.2rem)] font-medium leading-[0.92] tracking-[-0.028em] text-ivory sm:text-[clamp(4.2rem,8.4vw,6.9rem)] lg:text-[clamp(4.1rem,6.15vw,6.6rem)]"
+            className="mt-6 font-display text-[clamp(2.15rem,9vw,2.85rem)] font-medium leading-[0.94] tracking-[-0.028em] text-ivory sm:text-[clamp(3.3rem,6.2vw,5rem)] lg:text-[clamp(3.6rem,4.8vw,5rem)]"
           >
             <span className="-mb-[0.1em] block overflow-hidden pb-[0.1em]">
               <motion.span variants={lineReveal} className="block will-change-transform">
@@ -165,14 +210,19 @@ export function Hero() {
             </span>
           </h1>
 
+          {/* Signature illustrated NORA portrait — immediately below the headline on mobile */}
+          <motion.div variants={fadeUp} className="mt-6 lg:hidden">
+            <ShelterEmblem className="aspect-[16/8] w-full" />
+          </motion.div>
+
           <motion.p
             variants={fadeUp}
-            className="mt-7 max-w-[36rem] font-sans text-[15px] font-light leading-[1.82] text-ivory-muted/90 sm:text-[16.5px]"
+            className="mt-6 max-w-[36rem] font-sans text-[14.5px] font-light leading-[1.8] text-ivory-muted/90 sm:mt-7 sm:text-[16px]"
           >
-            NORA is an Africa-based private domestic staffing agency connecting
-            African households with rigorously vetted nannies, housegirls and
-            caregivers — placed with discretion, warmth and the dignity every
-            professional deserves.
+            NORA is a Nairobi, Kenya-based private domestic staffing agency
+            connecting Kenyan households with rigorously vetted nannies,
+            housegirls, and caregivers — placed with discretion, warmth, and the
+            dignity every professional deserves.
           </motion.p>
 
           <motion.div
@@ -240,6 +290,11 @@ export function Hero() {
           animate="show"
           className="relative lg:col-span-5"
         >
+          {/* Signature illustrated NORA portrait leads the desktop hero */}
+          <div className="relative z-10 mb-5 hidden lg:block">
+            <ShelterEmblem className="aspect-[16/8] w-full" />
+          </div>
+
           {/* Floating gold arc inspired by the NORA swoosh */}
           <div
             aria-hidden="true"

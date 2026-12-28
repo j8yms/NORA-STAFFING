@@ -202,7 +202,7 @@ export function Navbar({ logoUrl = null }: NavbarProps) {
               : "shadow-none"
           }`}
         >
-          <div className="mx-auto flex h-[72px] w-full max-w-[1440px] items-center justify-between gap-2 px-4 sm:gap-3 sm:px-8 lg:h-[80px] lg:px-12">
+          <div className="mx-auto flex h-[84px] w-full max-w-[1440px] items-center justify-between gap-2 px-4 sm:h-[92px] sm:gap-3 sm:px-8 lg:h-[98px] lg:px-12">
             <a
               href="#home"
               aria-label="NORA Domestic Staffing Agency — home"
@@ -248,7 +248,7 @@ export function Navbar({ logoUrl = null }: NavbarProps) {
             </nav>
 
             <div className="flex items-center gap-1.5 sm:gap-3">
-              <Magnetic strength={0.14} className="inline-flex">
+              <Magnetic strength={0.14} className="hidden min-[440px]:inline-flex">
                 <a
                   href="#concierge"
                   onClick={requestStaff}
