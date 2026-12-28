@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion, type Variants } from "motion/react";
 import {
   ArrowUpRight,
@@ -58,8 +59,29 @@ const roleIcons: Record<HeroRoleId, LucideIcon> = {
   caregiver: HeartHandshake,
 };
 
+const rolePortraits: Record<
+  HeroRoleId,
+  { src: string; alt: string; position: string }
+> = {
+  caregiver: {
+    src: "/images/nora/role-caregiver-elder.jpg",
+    alt: "NORA caregiver in green uniform with a smiling elderly woman in Kenya",
+    position: "object-[center_25%]",
+  },
+  nanny: {
+    src: "/images/nora/role-nanny-toddler.jpg",
+    alt: "NORA nanny in green uniform holding a happy toddler in Kenya",
+    position: "object-[center_22%]",
+  },
+  housegirl: {
+    src: "/images/nora/role-housegirl-towels.jpg",
+    alt: "NORA housegirl in uniform holding neatly folded white towels in Kenya",
+    position: "object-[center_20%]",
+  },
+};
+
 export function Hero() {
-  const [activeId, setActiveId] = useState<HeroRoleId>("nanny");
+  const [activeId, setActiveId] = useState<HeroRoleId>("caregiver");
   const activeRole = heroRoles.find((role) => role.id === activeId) ?? heroRoles[0];
   const ActiveIcon = roleIcons[activeRole.id];
   const { startEnquiry, setTab } = useEnquiry();
@@ -107,6 +129,13 @@ export function Hero() {
               Exceptional Domestic Staffing
             </p>
           </motion.div>
+
+          <motion.p
+            variants={fadeUp}
+            className="mt-5 font-sans text-[10px] font-medium uppercase tracking-[0.24em] text-gold-light/85 sm:text-[11px]"
+          >
+            Trusted Hands. Peace of Mind.
+          </motion.p>
 
           <h1
             id="hero-heading"
@@ -283,18 +312,67 @@ export function Hero() {
             </svg>
           </div>
 
-          <div className="grain relative z-10 overflow-hidden rounded-[20px] border border-[rgba(216,176,92,0.45)] bg-surface/60 p-4 text-ivory shadow-[0_50px_110px_-40px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(244,217,148,0.14)] backdrop-blur-2xl sm:p-7 xl:p-8">
+          <div className="grain relative z-10 overflow-hidden rounded-[20px] border border-[rgba(216,176,92,0.45)] bg-surface/60 text-ivory shadow-[0_50px_110px_-40px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(244,217,148,0.14)] backdrop-blur-2xl">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-20 -top-24 size-64 rounded-full bg-[radial-gradient(circle,rgba(216,176,92,0.24),transparent_66%)]"
+              className="pointer-events-none absolute -right-20 -top-24 z-20 size-64 rounded-full bg-[radial-gradient(circle,rgba(216,176,92,0.24),transparent_66%)]"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-light/70 to-transparent"
+              className="pointer-events-none absolute inset-x-0 top-0 z-30 h-px bg-gradient-to-r from-transparent via-gold-light/70 to-transparent"
             />
 
-            <div className="relative z-10">
-              <div className="flex items-center justify-between gap-3">
+            {/* Uniformed NORA portrait framed by a subtle roofline */}
+            <div className="relative h-[210px] overflow-hidden bg-primary sm:h-[250px] xl:h-[280px]">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={rolePortraits[activeRole.id].src}
+                  initial={{ opacity: 0, scale: 1.03 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0"
+                >
+                  <Image
+                    src={rolePortraits[activeRole.id].src}
+                    alt={rolePortraits[activeRole.id].alt}
+                    fill
+                    priority
+                    sizes="(min-width: 1440px) 480px, (min-width: 1024px) 38vw, 100vw"
+                    className={`object-cover ${rolePortraits[activeRole.id].position}`}
+                  />
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Roofline / gold hairline frame */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 400 120"
+                fill="none"
+                preserveAspectRatio="none"
+                className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[68px] w-full sm:h-[82px]"
+              >
+                <path
+                  d="M0 120 L200 8 L400 120"
+                  stroke="#D8B05C"
+                  strokeOpacity="0.55"
+                  strokeWidth="1"
+                />
+                <path
+                  d="M22 120 L200 26 L378 120"
+                  stroke="#F4D994"
+                  strokeOpacity="0.22"
+                  strokeWidth="0.7"
+                />
+              </svg>
+
+              {/* Bottom emerald scrim — faces stay above via object-position */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-[linear-gradient(to_top,rgba(4,26,18,0.92)_0%,rgba(8,44,31,0.5)_55%,transparent_100%)]"
+              />
+
+              <div className="absolute inset-x-4 bottom-3 z-20 flex items-center justify-between gap-3 sm:inset-x-6">
                 <p className="flex items-center gap-2.5 font-sans text-[9px] font-medium uppercase tracking-[0.24em] text-gold-light">
                   <span aria-hidden="true" className="relative flex size-2">
                     <span className="absolute inline-flex size-full animate-ping rounded-full bg-gold/45" />
@@ -302,11 +380,16 @@ export function Hero() {
                   </span>
                   Concierge Match
                 </p>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/25 bg-obsidian/25 px-2.5 py-1 font-sans text-[8px] font-medium uppercase tracking-[0.18em] text-ivory-muted/80">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/25 bg-obsidian/40 px-2.5 py-1 font-sans text-[8px] font-medium uppercase tracking-[0.18em] text-ivory-muted/85 backdrop-blur-sm">
                   <LockKeyhole aria-hidden="true" size={10} strokeWidth={1.5} />
                   Confidential
                 </span>
               </div>
+            </div>
+
+            {/* Overlapping frosted glass panel */}
+            <div className="relative z-10 -mt-5 rounded-t-[20px] border-t border-gold/25 bg-surface/75 p-4 backdrop-blur-2xl sm:p-7 xl:p-8">
+              <div className="relative z-10">
 
               {/* Role pills */}
               <div
@@ -438,6 +521,7 @@ export function Hero() {
                     className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   />
                 </button>
+              </div>
               </div>
             </div>
           </div>

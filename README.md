@@ -70,6 +70,8 @@ npm run start
 
 ## Brand assets
 
+Final NORA photography lives in `public/images/nora/` (11 images served via `next/image` with `fill`, `object-cover`, role-specific `object-position` and tuned `sizes`/`deviceSizes`) and is used across Hero, Services, Why NORA, The NORA Standard, and Dual Audience panels.
+
 Drop optional brand assets into public/brand/:
 
 - public/brand/nora-logo.png

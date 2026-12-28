@@ -182,6 +182,7 @@ export type Service = {
   /** Local brand asset path when available; EditorialImage falls back gracefully. */
   image: string | null;
   imageAlt: string;
+  imagePosition: string;
   enquiryRole: RoleNeeded;
   meta: string;
 };
@@ -189,31 +190,40 @@ export type Service = {
 export const services: Service[] = NORA_ROLES.map((role, index) => {
   const details: Record<
     NoraRoleId,
-    { meta: string; supporting: string; image: string; imageAlt: string }
+    {
+      meta: string;
+      supporting: string;
+      image: string;
+      imageAlt: string;
+      imagePosition: string;
+    }
   > = {
     nanny: {
       meta: "Nannies • Childcare • Maternity support",
       supporting:
         "Permanent, temporary, live-in or live-out childcare, matched to your household.",
-      image: "/brand/nora-nanny.jpg",
+      image: "/images/nora/nanny-reading-book.jpg",
       imageAlt:
-        "An African nanny gently caring for a child in a warm, light-filled home",
+        "NORA nanny in uniform reading a picture book with a young girl in a Kenyan home",
+      imagePosition: "object-[center_30%]",
     },
     housegirl: {
       meta: "Housegirls • Domestic Assistants • Housekeepers",
       supporting:
         "Also known as domestic assistants or housekeepers, depending on your household's preference and role scope.",
-      image: "/brand/nora-housegirl.jpg",
+      image: "/images/nora/role-housegirl-towels.jpg",
       imageAlt:
-        "An African domestic assistant neatly arranging a welcoming family living space",
+        "NORA housegirl in uniform holding folded white towels in a Kenyan home",
+      imagePosition: "object-[center_20%]",
     },
     caregiver: {
       meta: "Elder care • Companions • Home support",
       supporting:
         "Live-in, live-out and respite care, with thoughtful support for changing family needs.",
-      image: "/brand/nora-caregiver.jpg",
+      image: "/images/nora/role-caregiver-elder.jpg",
       imageAlt:
-        "An African caregiver sharing a warm, dignified moment with an elder at home",
+        "NORA caregiver in green uniform sharing a warm moment with an elderly woman in Kenya",
+      imagePosition: "object-[center_25%]",
     },
   };
 
@@ -227,6 +237,7 @@ export const services: Service[] = NORA_ROLES.map((role, index) => {
     supporting: details[role.id].supporting,
     image: details[role.id].image,
     imageAlt: details[role.id].imageAlt,
+    imagePosition: details[role.id].imagePosition,
     enquiryRole: role.ctaRole as RoleNeeded,
     meta: details[role.id].meta,
   };

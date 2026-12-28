@@ -31,3 +31,6 @@ next-env.d.ts
 
 coverage/
 
+# source photo drop folder (normalized copies live in public/images/nora)
+/images/
+/NORA STAFFING/

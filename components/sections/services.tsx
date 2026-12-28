@@ -85,8 +85,9 @@ export function Services() {
                     <EditorialImage
                       src={service.image}
                       alt={service.imageAlt}
-                      sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                      sizes="(min-width: 1440px) 416px, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                       overlay="emerald"
+                      imageClassName={service.imagePosition}
                       className="aspect-[4/5] w-full"
                     />
 

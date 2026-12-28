@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 
 import { trustCards, type TrustIcon } from "@/lib/content";
+import { EditorialImage } from "@/components/ui/editorial-image";
 import { GoldText } from "@/components/ui/gold-text";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionLabel } from "@/components/ui/section-label";
@@ -59,6 +60,17 @@ export function Trust() {
             </Reveal>
           </div>
         </div>
+
+        <Reveal delay={0.14} className="mt-12 lg:mt-16">
+          <EditorialImage
+            src="/images/nora/team-group-executive.jpg"
+            alt="NORA domestic staffing team in Kenya"
+            sizes="(min-width: 1440px) 1344px, 100vw"
+            overlay="emerald"
+            imageClassName="object-[center_25%]"
+            className="aspect-[16/7] w-full rounded-[20px] shadow-[0_50px_110px_-50px_rgba(4,26,18,0.45)]"
+          />
+        </Reveal>
 
         <div className="mt-12 grid grid-cols-1 gap-5 lg:mt-16 lg:grid-cols-12 lg:gap-6">
           {trustCards.map((card, index) => {

@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 
 import { buildWhatsAppUrl, talentWhatsAppMessage } from "@/lib/config";
+import { EditorialImage } from "@/components/ui/editorial-image";
 import { useEnquiry } from "@/components/providers/enquiry-provider";
 import { GoldText } from "@/components/ui/gold-text";
 import { Reveal } from "@/components/ui/reveal";
@@ -129,6 +130,17 @@ export function Audiences() {
                 F
               </span>
 
+              <div className="relative z-10 -mx-7 -mt-7 mb-8 overflow-hidden rounded-t-[20px] sm:-mx-9 sm:-mt-9 lg:-mx-11 lg:-mt-11">
+                <EditorialImage
+                  src="/images/nora/consultation-handshake.jpg"
+                  alt="NORA consultant shaking hands with a client in Nairobi, Kenya"
+                  sizes="(min-width: 1024px) 45vw, 100vw"
+                  overlay="emerald"
+                  imageClassName="object-[center_30%]"
+                  className="aspect-[16/9] w-full rounded-[0px]"
+                />
+              </div>
+
               <div className="relative z-10 flex items-center justify-between gap-4">
                 <p className="flex items-center gap-3 font-sans text-[9px] font-medium uppercase tracking-[0.24em] text-gold-light">
                   <span
@@ -218,6 +230,17 @@ export function Audiences() {
               >
                 P
               </span>
+
+              <div className="relative z-10 -mx-7 -mt-7 mb-8 overflow-hidden rounded-t-[20px] sm:-mx-9 sm:-mt-9 lg:-mx-11 lg:-mt-11">
+                <EditorialImage
+                  src="/images/nora/staff-trio.jpg"
+                  alt="Three smiling NORA domestic staffing professionals in green and cream uniforms in Kenya"
+                  sizes="(min-width: 1024px) 45vw, 100vw"
+                  overlay="emerald"
+                  imageClassName="object-[center_25%]"
+                  className="aspect-[16/9] w-full rounded-[0px]"
+                />
+              </div>
 
               <div className="relative z-10 flex items-center justify-between gap-4">
                 <p className="flex items-center gap-3 font-sans text-[9px] font-medium uppercase tracking-[0.24em] text-gold-ink">

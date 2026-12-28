@@ -19,6 +19,8 @@ type EditorialImageProps = {
   overlay?: "emerald" | "warm" | "none";
   /** Caption used inside the designed fallback panel. */
   label?: string;
+  /** Optional object-position utility class to keep faces/subjects above scrims. */
+  imageClassName?: string;
 };
 
 type ImageStage = "primary" | "fallback" | "failed";
@@ -40,10 +42,11 @@ export function EditorialImage({
   alt,
   fallbackSrc,
   className = "",
-  sizes = "(min-width: 1024px) 50vw, 100vw",
+  sizes = "(min-width: 1440px) 1344px, (min-width: 1024px) 90vw, 100vw",
   priority = false,
   overlay = "emerald",
   label,
+  imageClassName = "",
 }: EditorialImageProps) {
   const [stage, setStage] = useState<ImageStage>(
     src ? "primary" : fallbackSrc ? "fallback" : "failed",
@@ -118,7 +121,7 @@ export function EditorialImage({
           priority={priority}
           onLoad={() => setLoaded(true)}
           onError={handleError}
-          className={`editorial-image__img object-cover transition-[opacity,filter,transform] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`editorial-image__img object-cover ${imageClassName} transition-[opacity,filter,transform] duration-[1100ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
             loaded ? "opacity-100" : "opacity-0"
           }`}
         />

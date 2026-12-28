@@ -10,9 +10,32 @@ import { Reveal } from "@/components/ui/reveal";
 import { SectionLabel } from "@/components/ui/section-label";
 
 type StandardProps = {
-  /** Resolved URL for /brand/nora-office.jpg, or null to show the fallback panel. */
+  /** Optional local brand drop-in; otherwise final NORA photography is used. */
   officeImageUrl?: string | null;
 };
+
+const processStepImages = [
+  {
+    src: "/images/nora/consultation-handshake.jpg",
+    alt: "NORA consultant shaking hands with a client in the Nairobi office",
+    position: "object-[center_30%]",
+  },
+  {
+    src: "/images/nora/team-group-executive.jpg",
+    alt: "NORA executive and domestic staffing team in Kenya",
+    position: "object-[center_25%]",
+  },
+  {
+    src: "/images/nora/nanny-reading-book.jpg",
+    alt: "NORA nanny reading a picture book with a young girl in a Kenyan home",
+    position: "object-[center_30%]",
+  },
+  {
+    src: "/images/nora/housegirl-bedmaking.jpg",
+    alt: "NORA housegirl in uniform smoothing a white bed in a Kenyan home",
+    position: "object-[center_35%]",
+  },
+] as const;
 
 export function Standard({ officeImageUrl = null }: StandardProps) {
   const timelineRef = useRef<HTMLOListElement>(null);
@@ -42,6 +65,26 @@ export function Standard({ officeImageUrl = null }: StandardProps) {
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <Reveal delay={0.16} className="mb-14 lg:mb-16">
+          <figure className="group">
+            <EditorialImage
+              src="/images/nora/team-group-sign.jpg"
+              alt="NORA domestic staffing team in Kenya standing together beneath the NORA sign"
+              label="The people behind the promise"
+              sizes="(min-width: 1440px) 1344px, 100vw"
+              overlay="emerald"
+              imageClassName="object-[center_25%]"
+              className="aspect-[16/7] w-full rounded-[20px] shadow-[0_50px_110px_-50px_rgba(0,0,0,0.9)]"
+            />
+            <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 font-sans text-[9px] font-medium uppercase tracking-[0.2em] text-ivory-muted/75">
+              <span>NORA domestic staffing team in Kenya</span>
+              <span className="text-gold-light/80">
+                Vetted · Dignified · Discreet
+              </span>
+            </figcaption>
+          </figure>
+        </Reveal>
+
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-12 xl:gap-16">
           {/* Sticky introduction + office visual (only when the viewport is tall enough) */}
           <div className="lg:col-span-5">
@@ -76,17 +119,18 @@ export function Standard({ officeImageUrl = null }: StandardProps) {
               <Reveal delay={0.14} className="mt-9">
                 <figure className="group">
                   <EditorialImage
-                    src={officeImageUrl}
-                    alt="The NORA office — a calm, elegant setting for private client consultations"
-                    label="The NORA office · By appointment"
+                    src={officeImageUrl ?? "/images/nora/consultation-handshake.jpg"}
+                    alt="NORA consultant and client shaking hands in the Nairobi consultation office"
+                    label="Private consultations · By appointment"
                     sizes="(min-width: 1024px) 38vw, 100vw"
                     overlay="emerald"
+                    imageClassName="object-[center_30%]"
                     className="aspect-[16/10] w-full shadow-[0_45px_95px_-45px_rgba(0,0,0,0.85)]"
                   />
                   <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 font-sans text-[9px] font-medium uppercase tracking-[0.2em] text-ivory-muted/75">
                     <span>Private consultations · By appointment</span>
                     <span className="text-gold-light/80">
-                      Nairobi · Across Africa
+                      Nairobi · Across Kenya
                     </span>
                   </figcaption>
                 </figure>
@@ -137,6 +181,17 @@ export function Standard({ officeImageUrl = null }: StandardProps) {
                       <p className="mt-3.5 max-w-[37rem] font-sans text-[14px] font-light leading-[1.85] text-ivory-muted/80 sm:text-[15px]">
                         {step.description}
                       </p>
+
+                      <div className="mt-5 overflow-hidden rounded-[12px] border border-gold/20">
+                        <EditorialImage
+                          src={processStepImages[index].src}
+                          alt={processStepImages[index].alt}
+                          sizes="(min-width: 1024px) 45vw, 100vw"
+                          overlay="emerald"
+                          imageClassName={processStepImages[index].position}
+                          className="aspect-[16/7] w-full rounded-[12px]"
+                        />
+                      </div>
                     </div>
                   </Reveal>
                 </li>
@@ -155,6 +210,26 @@ export function Standard({ officeImageUrl = null }: StandardProps) {
                   </p>
                 </div>
               </div>
+            </Reveal>
+
+            {/* Culinary & household support bento tiles */}
+            <Reveal delay={0.1} className="mt-6 grid grid-cols-1 gap-4 sm:ml-[88px] sm:grid-cols-2">
+              <EditorialImage
+                src="/images/nora/culinary-support.jpg"
+                alt="NORA culinary support professional in cream NORA chef coat preparing a meal in a Kenyan home"
+                sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw"
+                overlay="emerald"
+                imageClassName="object-[center_25%]"
+                className="aspect-[16/10] w-full"
+              />
+              <EditorialImage
+                src="/images/nora/kitchen-prep.jpg"
+                alt="NORA domestic professional in dark green chef coat preparing fresh vegetables in a Kenyan kitchen"
+                sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw"
+                overlay="emerald"
+                imageClassName="object-[center_25%]"
+                className="aspect-[16/10] w-full"
+              />
             </Reveal>
           </div>
         </div>
