@@ -86,5 +86,5 @@ If assets are missing, the UI uses designed emerald/gold fallbacks (no random st
 
 ## Notes
 
-- The concierge form posts to /api/enquiry and also generates a pre-filled WhatsApp brief using the configured number.
+- The request form posts to /api/enquiry and also generates a pre-filled WhatsApp brief using the configured number.
 - Testimonials in content are sample copy and should be replaced with verified client testimonials before launch.

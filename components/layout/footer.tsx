@@ -10,7 +10,7 @@ import {
 import { navLinks, services } from "@/lib/content";
 import {
   buildWhatsAppUrl,
-  conciergeWhatsAppMessage,
+  requestWhatsAppMessage,
   siteConfig,
 } from "@/lib/config";
 import { BrandMark } from "@/components/ui/brand-mark";
@@ -21,7 +21,7 @@ type FooterProps = {
 
 const exploreLinks = [
   ...navLinks,
-  { label: "Private Concierge", href: "#concierge" },
+  { label: "Request Staff", href: "#request" },
   { label: "Client Stories", href: "#testimonials" },
 ];
 
@@ -151,7 +151,7 @@ export function Footer({ logoUrl = null }: FooterProps) {
 
               <p>
                 <a
-                  href={buildWhatsAppUrl(conciergeWhatsAppMessage)}
+                  href={buildWhatsAppUrl(requestWhatsAppMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[44px] items-center gap-2.5 font-sans text-[13.5px] font-light text-ivory-muted/80 transition-colors duration-300 hover:text-gold-light"
@@ -162,7 +162,7 @@ export function Footer({ logoUrl = null }: FooterProps) {
                     strokeWidth={1.3}
                     className="shrink-0 text-gold/75"
                   />
-                  WhatsApp our concierge
+                  WhatsApp Us
                   <ArrowUpRight
                     aria-hidden="true"
                     size={13}

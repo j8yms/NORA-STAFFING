@@ -80,46 +80,22 @@ const rolePortraits: Record<
   },
 };
 
-/** Signature illustrated NORA portrait inside a gold-hairline shelter roofline. */
+/** Transparent gold nanny-and-child shelter emblem in a refined hairline frame. */
 function ShelterEmblem({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`relative overflow-hidden rounded-[20px] border border-[rgba(216,176,92,0.5)] bg-[#012200] shadow-[0_38px_80px_-36px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(244,217,148,0.16)] ${className}`}
+      className={`relative overflow-hidden rounded-[16px] border border-[rgba(216,176,92,0.38)] bg-[radial-gradient(ellipse_75%_70%_at_50%_45%,rgba(8,44,31,0.55)_0%,rgba(4,26,18,0.28)_62%,rgba(4,26,18,0)_100%)] shadow-[0_24px_60px_-38px_rgba(0,0,0,0.85)] ${className}`}
     >
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 400 120"
-        fill="none"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[52px] w-full sm:h-[66px]"
-      >
-        <path
-          d="M0 120 L200 8 L400 120"
-          stroke="#D8B05C"
-          strokeOpacity="0.65"
-          strokeWidth="1"
-        />
-        <path
-          d="M22 120 L200 26 L378 120"
-          stroke="#F4D994"
-          strokeOpacity="0.25"
-          strokeWidth="0.7"
-        />
-      </svg>
       <Image
         src="/brand/nora-emblem.png"
         alt="NORA illustrated emblem: a nanny holding a child beneath a gold shelter house roof"
         fill
         priority
         sizes="(min-width: 1024px) 440px, (min-width: 640px) 640px, 100vw"
-        className="object-contain object-center p-3 sm:p-4"
+        className="object-contain object-center px-4 pb-6 pt-2 sm:px-6"
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-10 bg-[linear-gradient(to_top,rgba(1,34,0,0.9)_0%,transparent_100%)]"
-      />
-      <p className="absolute inset-x-0 bottom-2.5 z-20 text-center font-sans text-[8px] font-medium uppercase tracking-[0.24em] text-gold-light/90">
-        Nairobi · Kenya
+      <p className="absolute inset-x-0 bottom-1.5 z-10 text-center font-sans text-[7.5px] font-medium uppercase tracking-[0.28em] text-gold-light/80">
+        Nairobi • Kenya
       </p>
     </div>
   );
@@ -135,7 +111,7 @@ export function Hero() {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="grain relative isolate min-h-[92vh] overflow-hidden bg-primary pt-[136px] text-ivory sm:pt-[146px] lg:pt-[156px]"
+      className="grain relative isolate min-h-[92vh] overflow-hidden bg-primary pt-[136px] text-ivory sm:pt-[146px] lg:pt-[148px]"
     >
       {/* Atmosphere: deep emerald with a warm gold spotlight */}
       <div
@@ -146,10 +122,6 @@ export function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-grid-hairline opacity-35 [mask-image:linear-gradient(to_bottom,transparent_0%,black_24%,black_72%,transparent_100%)]"
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-[30%] left-[18%] size-[560px] rounded-full bg-[radial-gradient(circle,rgba(216,176,92,0.09)_0%,transparent_68%)]"
-      />
       <span
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-[5vw] left-1/2 -translate-x-1/2 select-none whitespace-nowrap font-display text-[27vw] font-medium leading-none tracking-[0.08em] text-ivory/[0.04]"
@@ -157,13 +129,13 @@ export function Hero() {
         NORA
       </span>
 
-      <div className="relative z-10 mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-14 px-5 pb-16 pt-8 sm:px-8 sm:pb-20 sm:pt-10 lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-12 lg:pb-24 lg:pt-12">
+      <div className="relative z-10 mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-12 px-5 pb-16 pt-8 sm:px-8 sm:pb-20 sm:pt-10 lg:grid-cols-12 lg:items-start lg:gap-10 lg:px-12 lg:pb-20 lg:pt-4">
         {/* Editorial copy */}
         <motion.div
           variants={container}
           initial="hidden"
           animate="show"
-          className="flex flex-col justify-center lg:col-span-7"
+          className="flex flex-col justify-center lg:col-span-7 lg:pt-3"
         >
           <motion.div variants={fadeUp} className="w-fit">
             <p className="inline-flex items-center gap-2.5 rounded-full border border-[rgba(216,176,92,0.35)] bg-obsidian/35 px-4 py-2 font-sans text-[9px] font-medium uppercase tracking-[0.22em] text-gold-light backdrop-blur-sm sm:text-[10px]">
@@ -211,8 +183,8 @@ export function Hero() {
           </h1>
 
           {/* Signature illustrated NORA portrait — immediately below the headline on mobile */}
-          <motion.div variants={fadeUp} className="mt-6 lg:hidden">
-            <ShelterEmblem className="aspect-[16/8] w-full" />
+          <motion.div variants={fadeUp} className="mt-5 lg:hidden">
+            <ShelterEmblem className="aspect-[16/6.5] w-full" />
           </motion.div>
 
           <motion.p
@@ -231,7 +203,7 @@ export function Hero() {
           >
             <Magnetic strength={0.16} className="inline-flex w-full sm:w-auto">
               <a
-                href="#concierge"
+                href="#request"
                 onClick={() => setTab("family")}
                 className="group inline-flex min-h-[52px] w-full items-center justify-center gap-3 rounded-full bg-gold px-6 py-4 font-sans text-[10.5px] font-semibold uppercase tracking-[0.18em] text-obsidian shadow-[0_24px_55px_-24px_rgba(216,176,92,0.85)] transition-colors duration-500 hover:bg-gold-light sm:w-auto sm:px-7"
               >
@@ -247,7 +219,7 @@ export function Hero() {
 
             <Magnetic strength={0.12} className="inline-flex w-full sm:w-auto">
               <a
-                href="#concierge"
+                href="#request"
                 onClick={() => setTab("professional")}
                 className="group inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-full border border-[rgba(216,176,92,0.42)] bg-ivory/[0.06] px-6 py-4 font-sans text-[10.5px] font-medium uppercase tracking-[0.18em] text-ivory backdrop-blur-md transition-all duration-500 hover:border-gold hover:bg-gold/10 hover:text-gold-light sm:w-auto sm:px-7"
               >
@@ -283,102 +255,36 @@ export function Hero() {
           </motion.dl>
         </motion.div>
 
-        {/* Concierge Match Card */}
+        {/* Staff Match card with integrated illustrated crest */}
         <motion.div
           variants={visualReveal}
           initial="hidden"
           animate="show"
           className="relative lg:col-span-5"
         >
-          {/* Signature illustrated NORA portrait leads the desktop hero */}
-          <div className="relative z-10 mb-5 hidden lg:block">
-            <ShelterEmblem className="aspect-[16/8] w-full" />
-          </div>
-
-          {/* Floating gold arc inspired by the NORA swoosh */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-x-12 -inset-y-16 animate-float sm:-inset-x-20 sm:-inset-y-20"
-          >
-            <svg
-              viewBox="0 0 640 640"
-              fill="none"
-              className="h-full w-full overflow-visible"
-            >
-              <defs>
-                <linearGradient
-                  id="hero-arc-a"
-                  x1="60"
-                  y1="560"
-                  x2="590"
-                  y2="70"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop stopColor="#D8B05C" stopOpacity="0" />
-                  <stop offset="0.42" stopColor="#F4D994" stopOpacity="0.85" />
-                  <stop offset="1" stopColor="#A47B32" stopOpacity="0.15" />
-                </linearGradient>
-                <linearGradient
-                  id="hero-arc-b"
-                  x1="110"
-                  y1="80"
-                  x2="560"
-                  y2="570"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop stopColor="#F4D994" stopOpacity="0.1" />
-                  <stop offset="0.55" stopColor="#D8B05C" stopOpacity="0.7" />
-                  <stop offset="1" stopColor="#A47B32" stopOpacity="0" />
-                </linearGradient>
-              </defs>
-              <circle
-                cx="320"
-                cy="320"
-                r="274"
-                stroke="url(#hero-arc-a)"
-                strokeWidth="1.2"
-                strokeDasharray="430 270"
-                transform="rotate(-32 320 320)"
-              />
-              <circle
-                cx="320"
-                cy="320"
-                r="236"
-                stroke="url(#hero-arc-b)"
-                strokeWidth="0.8"
-                strokeDasharray="150 340"
-                transform="rotate(68 320 320)"
-              />
-              <path
-                d="M28 430 C 150 160, 430 26, 610 150"
-                stroke="url(#hero-arc-a)"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-              />
-              <path
-                d="M66 486 C 200 258, 442 140, 588 228"
-                stroke="url(#hero-arc-b)"
-                strokeWidth="0.9"
-                strokeLinecap="round"
-                strokeDasharray="3 9"
-              />
-              <circle cx="610" cy="150" r="4" fill="#F4D994" fillOpacity="0.9" />
-              <circle cx="66" cy="486" r="2.5" fill="#D8B05C" fillOpacity="0.75" />
-            </svg>
+          {/* Compact nanny-and-child shelter crest overlapping the roofline apex */}
+          <div className="absolute -left-5 -top-5 z-40 hidden h-[112px] w-[152px] overflow-hidden rounded-[16px] border border-[rgba(216,176,92,0.55)] bg-[radial-gradient(ellipse_75%_75%_at_50%_45%,rgba(8,44,31,0.65)_0%,rgba(4,26,18,0.9)_100%)] shadow-[0_22px_50px_-20px_rgba(0,0,0,0.95)] lg:flex xl:-left-6 xl:-top-6 xl:h-[122px] xl:w-[168px]">
+            <Image
+              src="/brand/nora-emblem.png"
+              alt="NORA illustrated emblem: a nanny holding a child beneath a gold shelter roof"
+              fill
+              priority
+              sizes="170px"
+              className="object-contain object-center px-2 pb-5 pt-1.5"
+            />
+            <span className="absolute inset-x-0 bottom-1.5 z-10 text-center font-sans text-[6.5px] font-medium uppercase tracking-[0.24em] text-gold-light/85">
+              Nairobi • Kenya
+            </span>
           </div>
 
           <div className="grain relative z-10 overflow-hidden rounded-[20px] border border-[rgba(216,176,92,0.45)] bg-surface/60 text-ivory shadow-[0_50px_110px_-40px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(244,217,148,0.14)] backdrop-blur-2xl">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-20 -top-24 z-20 size-64 rounded-full bg-[radial-gradient(circle,rgba(216,176,92,0.24),transparent_66%)]"
-            />
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 top-0 z-30 h-px bg-gradient-to-r from-transparent via-gold-light/70 to-transparent"
             />
 
             {/* Uniformed NORA portrait framed by a subtle roofline */}
-            <div className="relative h-[210px] overflow-hidden bg-primary sm:h-[250px] xl:h-[280px]">
+            <div className="relative h-[198px] overflow-hidden bg-primary sm:h-[224px] lg:h-[196px] xl:h-[210px]">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={rolePortraits[activeRole.id].src}
@@ -433,7 +339,7 @@ export function Hero() {
                     <span className="absolute inline-flex size-full animate-ping rounded-full bg-gold/45" />
                     <span className="relative inline-flex size-2 rounded-full bg-gold" />
                   </span>
-                  Concierge Match
+                  Staff Match
                 </p>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/25 bg-obsidian/40 px-2.5 py-1 font-sans text-[8px] font-medium uppercase tracking-[0.18em] text-ivory-muted/85 backdrop-blur-sm">
                   <LockKeyhole aria-hidden="true" size={10} strokeWidth={1.5} />
@@ -443,14 +349,14 @@ export function Hero() {
             </div>
 
             {/* Overlapping frosted glass panel */}
-            <div className="relative z-10 -mt-5 rounded-t-[20px] border-t border-gold/25 bg-surface/75 p-4 backdrop-blur-2xl sm:p-7 xl:p-8">
+            <div className="relative z-10 -mt-5 rounded-t-[20px] border-t border-gold/25 bg-surface/75 p-4 backdrop-blur-2xl sm:p-6 lg:p-5 xl:p-6">
               <div className="relative z-10">
 
               {/* Role pills */}
               <div
                 role="group"
                 aria-label="Preview a role"
-                className="mt-5 grid grid-cols-3 gap-1.5 rounded-full border border-gold/20 bg-obsidian/35 p-1.5"
+                className="mt-4 grid grid-cols-3 gap-1.5 rounded-full border border-gold/20 bg-obsidian/35 p-1.5 lg:mt-3"
               >
                 {heroRoles.map((role) => {
                   const selected = role.id === activeRole.id;
@@ -487,7 +393,7 @@ export function Hero() {
               {/* Animated role detail */}
               <div
                 aria-live="polite"
-                className="relative mt-6 min-h-[330px] sm:min-h-[318px]"
+                className="relative mt-5 min-h-[320px] sm:min-h-[296px] lg:mt-3.5 lg:min-h-[252px] xl:min-h-[248px]"
               >
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div
@@ -548,7 +454,7 @@ export function Hero() {
               </div>
 
               {/* Availability metric + shortlist action */}
-              <div className="mt-5 flex flex-col gap-4 border-t border-[rgba(216,176,92,0.22)] pt-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="mt-4 flex flex-col gap-4 border-t border-[rgba(216,176,92,0.22)] pt-4 sm:flex-row sm:items-center sm:justify-between lg:mt-3 lg:pt-3.5">
                 <div className="flex items-center gap-3">
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-gold/30 bg-obsidian/30 text-gold-light">
                     <Clock aria-hidden="true" size={17} strokeWidth={1.25} />

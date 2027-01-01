@@ -54,8 +54,8 @@ export const siteConfig = {
   },
 } as const;
 
-export const conciergeWhatsAppMessage =
-  "Hello NORA, I'd like to speak with a private concierge about domestic staffing for my home in Kenya.";
+export const requestWhatsAppMessage =
+  "Hello NORA, I'd like to speak with a private advisor about domestic staffing for my home in Kenya.";
 
 export const talentWhatsAppMessage =
   "Hello NORA, I'm a domestic professional in Kenya interested in joining the NORA Talent Roster. I'd love to share my experience.";

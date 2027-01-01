@@ -114,15 +114,15 @@ export const trustCards: TrustCard[] = [
   },
   {
     id: "shortlist",
-    eyebrow: "Concierge matching",
+    eyebrow: "Personal matching",
     metric: "48–72",
     metricSuffix: "hrs",
     metricSuffixItalic: true,
     title: "A curated shortlist, not a pile of CVs.",
     description:
-      "A dedicated NORA concierge listens to your household's rhythm, then hand-selects a small shortlist of professionals who truly fit.",
+      "A dedicated NORA advisor listens to your household's rhythm, then hand-selects a small shortlist of professionals who truly fit.",
     points: [
-      "One dedicated concierge throughout",
+      "One dedicated advisor throughout",
       "Two to three matched candidates",
       "Introductions arranged around your schedule",
     ],

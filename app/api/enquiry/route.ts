@@ -94,11 +94,11 @@ export async function POST(request: Request) {
 
   /*
    * Delivery integration point.
-   * The concierge request has been validated and is logged for the NORA team.
+   * The staffing request has been validated and is logged for the NORA team.
    * Connect your transactional email or CRM provider here (for example Resend,
    * Postmark or HubSpot) before taking the site live.
    */
-  console.info("[NORA concierge request]", {
+  console.info("[NORA staffing request]", {
     reference,
     audience,
     role,

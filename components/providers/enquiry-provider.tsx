@@ -24,7 +24,7 @@ const EnquiryContext = createContext<EnquiryContextValue | null>(null);
 
 /**
  * Carries a role or audience selection from anywhere on the page into the
- * concierge form, then glides the visitor down to begin their request.
+ * request form, then glides the visitor down to begin their request.
  */
 export function EnquiryProvider({ children }: { children: ReactNode }) {
   const [tab, setTab] = useState<EnquiryTab>("family");
@@ -36,7 +36,7 @@ export function EnquiryProvider({ children }: { children: ReactNode }) {
       setTab(nextTab);
       if (role) setSelectedRole(role);
 
-      scrollTo("#concierge", {
+      scrollTo("#request", {
         offset: 0,
         duration: 1.5,
       });

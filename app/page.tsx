@@ -1,8 +1,8 @@
 ﻿import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
-import { WhatsAppConcierge } from "@/components/layout/whatsapp-concierge";
+import { WhatsAppUs } from "@/components/layout/whatsapp-us";
 import { Audiences } from "@/components/sections/audiences";
-import { Concierge } from "@/components/sections/concierge";
+import { RequestStaff } from "@/components/sections/request-staff";
 import { Hero } from "@/components/sections/hero";
 import { Services } from "@/components/sections/services";
 import { Standard } from "@/components/sections/standard";
@@ -73,11 +73,11 @@ export default function HomePage() {
         <Services />
         <Standard officeImageUrl={officeImageUrl} />
         <Audiences />
-        <Concierge />
+        <RequestStaff />
         <Testimonials />
       </main>
       <Footer logoUrl={logoUrl} />
-      <WhatsAppConcierge />
+      <WhatsAppUs />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

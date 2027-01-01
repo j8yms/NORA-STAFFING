@@ -250,7 +250,7 @@ export function Navbar({ logoUrl = null }: NavbarProps) {
             <div className="flex items-center gap-1.5 sm:gap-3">
               <Magnetic strength={0.14} className="hidden min-[440px]:inline-flex">
                 <a
-                  href="#concierge"
+                  href="#request"
                   onClick={requestStaff}
                   className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-gold px-3 py-2.5 font-sans text-[8.5px] font-semibold uppercase tracking-[0.1em] text-obsidian shadow-[0_18px_40px_-20px_rgba(216,176,92,0.85)] transition-colors duration-500 hover:bg-gold-light sm:px-5 sm:text-[10px] sm:tracking-[0.18em]"
                 >
@@ -384,7 +384,7 @@ export function Navbar({ logoUrl = null }: NavbarProps) {
                 </div>
 
                 <a
-                  href="#concierge"
+                  href="#request"
                   onClick={() => {
                     requestStaff();
                     closeMenu();

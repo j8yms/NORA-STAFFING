@@ -28,7 +28,7 @@ import {
 } from "@/lib/content";
 import {
   buildWhatsAppUrl,
-  conciergeWhatsAppMessage,
+  requestWhatsAppMessage,
   siteConfig,
   talentWhatsAppMessage,
 } from "@/lib/config";
@@ -78,22 +78,22 @@ const initialForm: FormFields = {
 };
 
 const errorOrder: Array<[FieldName, string]> = [
-  ["role", "concierge-role"],
-  ["employmentType", "concierge-employment-live-in"],
-  ["location", "concierge-location"],
-  ["startDate", "concierge-start-date"],
-  ["name", "concierge-name"],
-  ["phone", "concierge-phone"],
+  ["role", "request-role"],
+  ["employmentType", "request-employment-live-in"],
+  ["location", "request-location"],
+  ["startDate", "request-start-date"],
+  ["name", "request-name"],
+  ["phone", "request-phone"],
 ];
 
 const leftPanelPoints = [
-  "One dedicated concierge from first call to placement",
+  "One dedicated advisor from first call to placement",
   "NDA-backed confidentiality as standard",
   "90-day replacement guarantee on every placement",
 ];
 
 function fieldId(option: string) {
-  return `concierge-employment-${option.toLowerCase().replace(/[^a-z]+/g, "-")}`;
+  return `request-employment-${option.toLowerCase().replace(/[^a-z]+/g, "-")}`;
 }
 
 function audienceLabel(value: EnquiryTab) {
@@ -131,7 +131,7 @@ function buildBriefMessage(brief: SubmittedBrief) {
   ].join("\n");
 }
 
-export function Concierge() {
+export function RequestStaff() {
   const { tab, setTab, selectedRole, setSelectedRole } = useEnquiry();
 
   const [form, setForm] = useState<FormFields>(initialForm);
@@ -284,7 +284,7 @@ export function Concierge() {
     setHoneypot("");
     setStatus("idle");
     window.setTimeout(() => {
-      document.getElementById("concierge-role")?.focus();
+      document.getElementById("request-role")?.focus();
     }, 40);
   };
 
@@ -306,10 +306,11 @@ export function Concierge() {
 
   return (
     <section
-      id="concierge"
-      aria-labelledby="concierge-heading"
+      id="request"
+      aria-labelledby="request-heading"
       className="grain relative isolate overflow-hidden bg-obsidian py-24 text-ivory sm:py-28 lg:py-36"
     >
+      <span id="concierge" aria-hidden="true" className="pointer-events-none absolute top-0" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-radial-emerald"
@@ -328,12 +329,12 @@ export function Concierge() {
           <div className="lg:col-span-7">
             <Reveal>
               <SectionLabel index="05" tone="light">
-                Private concierge
+                Private Enquiry
               </SectionLabel>
             </Reveal>
             <Reveal delay={0.06}>
               <h2
-                id="concierge-heading"
+                id="request-heading"
                 className="mt-6 max-w-[13ch] font-display text-[clamp(2.7rem,5.1vw,5.1rem)] font-medium leading-[0.98] tracking-[-0.026em] text-ivory"
               >
                 Begin with a{" "}
@@ -375,7 +376,7 @@ export function Concierge() {
                     aria-hidden="true"
                     className="size-1.5 animate-pulse-soft rounded-full bg-gold"
                   />
-                  Private concierge
+                  Private Enquiry
                 </p>
 
                 <h3 className="mt-6 max-w-[13ch] font-display text-[clamp(2.3rem,3.4vw,3.3rem)] font-medium leading-[0.98] tracking-[-0.024em] text-ivory">
@@ -386,7 +387,7 @@ export function Concierge() {
                 </h3>
 
                 <p className="mt-5 max-w-[27rem] font-sans text-[14.5px] font-light leading-[1.85] text-ivory-muted/80">
-                  Share a few details and a dedicated NORA concierge will reply
+                  Share a few details and a dedicated NORA advisor will reply
                   within one business day with next steps — and, where
                   possible, a shortlist plan within 48–72 hours.
                 </p>
@@ -433,7 +434,7 @@ export function Concierge() {
                   </a>
 
                   <a
-                    href={buildWhatsAppUrl(conciergeWhatsAppMessage)}
+                    href={buildWhatsAppUrl(requestWhatsAppMessage)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group flex min-h-[44px] items-center gap-3.5 font-sans text-[13.5px] font-light text-ivory/90 transition-colors duration-300 hover:text-gold-light"
@@ -445,7 +446,7 @@ export function Concierge() {
                         strokeWidth={1.3}
                       />
                     </span>
-                    WhatsApp our concierge
+                    WhatsApp Us
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </div>
@@ -493,7 +494,7 @@ export function Concierge() {
                     </h3>
 
                     <p className="mt-4 max-w-[34rem] font-sans text-[14px] font-light leading-[1.82] text-obsidian/70">
-                      A NORA concierge will be in touch within one business day
+                      A NORA advisor will be in touch within one business day
                       to arrange your private consultation. Your reference is{" "}
                       <span className="font-medium text-obsidian">
                         {submission.reference}
@@ -526,7 +527,7 @@ export function Concierge() {
                       <p className="mt-3 max-w-[30rem] font-sans text-[13.5px] font-light leading-[1.8] text-ivory-muted/80">
                         We&apos;ve pre-written your request for WhatsApp. Tap
                         below to open the chat and send it straight to our
-                        concierge — no typing needed.
+                        team — no typing needed.
                       </p>
                       <a
                         href={whatsappUrl}
@@ -673,14 +674,14 @@ export function Concierge() {
                         {/* Role Needed */}
                         <div>
                           <label
-                            htmlFor="concierge-role"
+                            htmlFor="request-role"
                             className="lux-form-label"
                           >
                             Role needed
                           </label>
                           <div className="relative mt-2.5">
                             <select
-                              id="concierge-role"
+                              id="request-role"
                               name="role"
                               value={selectedRole}
                               onChange={(event) =>
@@ -689,7 +690,7 @@ export function Concierge() {
                               aria-required="true"
                               aria-invalid={roleError ? "true" : undefined}
                               aria-describedby={
-                                roleError ? "concierge-role-error" : undefined
+                                roleError ? "request-role-error" : undefined
                               }
                               className="lux-field appearance-none pr-10"
                             >
@@ -709,7 +710,7 @@ export function Concierge() {
                           </div>
                           {roleError ? (
                             <p
-                              id="concierge-role-error"
+                              id="request-role-error"
                               className="mt-1.5 font-sans text-[11.5px] text-[#9a3b2c]"
                             >
                               {roleError}
@@ -721,7 +722,7 @@ export function Concierge() {
                         <fieldset
                           aria-describedby={
                             errors.employmentType
-                              ? "concierge-employment-error"
+                              ? "request-employment-error"
                               : undefined
                           }
                         >
@@ -757,7 +758,7 @@ export function Concierge() {
                           </div>
                           {errors.employmentType ? (
                             <p
-                              id="concierge-employment-error"
+                              id="request-employment-error"
                               className="mt-1.5 font-sans text-[11.5px] text-[#9a3b2c]"
                             >
                               {errors.employmentType}
@@ -768,7 +769,7 @@ export function Concierge() {
                         {/* Location */}
                         <div>
                           <label
-                            htmlFor="concierge-location"
+                            htmlFor="request-location"
                             className="lux-form-label"
                           >
                             {isFamily
@@ -776,7 +777,7 @@ export function Concierge() {
                               : "Where are you based?"}
                           </label>
                           <input
-                            id="concierge-location"
+                            id="request-location"
                             name="location"
                             type="text"
                             autoComplete="address-level2"
@@ -793,14 +794,14 @@ export function Concierge() {
                             aria-invalid={errors.location ? "true" : undefined}
                             aria-describedby={
                               errors.location
-                                ? "concierge-location-error"
+                                ? "request-location-error"
                                 : undefined
                             }
                             className="lux-field mt-2.5"
                           />
                           {errors.location ? (
                             <p
-                              id="concierge-location-error"
+                              id="request-location-error"
                               className="mt-1.5 font-sans text-[11.5px] text-[#9a3b2c]"
                             >
                               {errors.location}
@@ -811,7 +812,7 @@ export function Concierge() {
                         {/* Start Date */}
                         <div>
                           <label
-                            htmlFor="concierge-start-date"
+                            htmlFor="request-start-date"
                             className="lux-form-label"
                           >
                             Start date{" "}
@@ -820,7 +821,7 @@ export function Concierge() {
                             </span>
                           </label>
                           <input
-                            id="concierge-start-date"
+                            id="request-start-date"
                             name="startDate"
                             type="date"
                             value={form.startDate}
@@ -832,21 +833,21 @@ export function Concierge() {
                             }
                             aria-describedby={
                               errors.startDate
-                                ? "concierge-start-date-error"
-                                : "concierge-start-date-hint"
+                                ? "request-start-date-error"
+                                : "request-start-date-hint"
                             }
                             className="lux-field mt-2.5"
                           />
                           {errors.startDate ? (
                             <p
-                              id="concierge-start-date-error"
+                              id="request-start-date-error"
                               className="mt-1.5 font-sans text-[11.5px] text-[#9a3b2c]"
                             >
                               {errors.startDate}
                             </p>
                           ) : (
                             <p
-                              id="concierge-start-date-hint"
+                              id="request-start-date-hint"
                               className="mt-1.5 font-sans text-[11px] font-light text-obsidian/65"
                             >
                               Approximate is fine — we can confirm together.
@@ -857,13 +858,13 @@ export function Concierge() {
                         {/* Full Name */}
                         <div>
                           <label
-                            htmlFor="concierge-name"
+                            htmlFor="request-name"
                             className="lux-form-label"
                           >
                             Full name
                           </label>
                           <input
-                            id="concierge-name"
+                            id="request-name"
                             name="name"
                             type="text"
                             autoComplete="name"
@@ -875,13 +876,13 @@ export function Concierge() {
                             aria-required="true"
                             aria-invalid={errors.name ? "true" : undefined}
                             aria-describedby={
-                              errors.name ? "concierge-name-error" : undefined
+                              errors.name ? "request-name-error" : undefined
                             }
                             className="lux-field mt-2.5"
                           />
                           {errors.name ? (
                             <p
-                              id="concierge-name-error"
+                              id="request-name-error"
                               className="mt-1.5 font-sans text-[11.5px] text-[#9a3b2c]"
                             >
                               {errors.name}
@@ -892,13 +893,13 @@ export function Concierge() {
                         {/* Phone / WhatsApp */}
                         <div>
                           <label
-                            htmlFor="concierge-phone"
+                            htmlFor="request-phone"
                             className="lux-form-label"
                           >
                             Phone / WhatsApp
                           </label>
                           <input
-                            id="concierge-phone"
+                            id="request-phone"
                             name="phone"
                             type="tel"
                             inputMode="tel"
@@ -911,13 +912,13 @@ export function Concierge() {
                             aria-required="true"
                             aria-invalid={errors.phone ? "true" : undefined}
                             aria-describedby={
-                              errors.phone ? "concierge-phone-error" : undefined
+                              errors.phone ? "request-phone-error" : undefined
                             }
                             className="lux-field mt-2.5"
                           />
                           {errors.phone ? (
                             <p
-                              id="concierge-phone-error"
+                              id="request-phone-error"
                               className="mt-1.5 font-sans text-[11.5px] text-[#9a3b2c]"
                             >
                               {errors.phone}
@@ -931,9 +932,9 @@ export function Concierge() {
                         aria-hidden="true"
                         className="pointer-events-none absolute -left-[9999px] top-auto h-px w-px overflow-hidden opacity-0"
                       >
-                        <label htmlFor="concierge-website">Website</label>
+                        <label htmlFor="request-website">Website</label>
                         <input
-                          id="concierge-website"
+                          id="request-website"
                           name="website"
                           type="text"
                           tabIndex={-1}
@@ -958,12 +959,12 @@ export function Concierge() {
                             We couldn&apos;t send your request just now. Please
                             try again, or{" "}
                             <a
-                              href={buildWhatsAppUrl(conciergeWhatsAppMessage)}
+                              href={buildWhatsAppUrl(requestWhatsAppMessage)}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="link-underline font-medium text-[#7d2f23] hover:text-obsidian"
                             >
-                              message our concierge on WhatsApp
+                              message our team on WhatsApp
                             </a>
                             .
                           </span>

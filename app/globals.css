@@ -267,7 +267,7 @@
     color-scheme: dark;
   }
 
-  /* Light form fields used inside the ivory concierge card */
+  /* Light form fields used inside the ivory request card */
   .lux-form-label {
     display: block;
     font-family: var(--font-sans);
