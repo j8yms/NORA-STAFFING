@@ -308,7 +308,7 @@ export function RequestStaff() {
     <section
       id="request"
       aria-labelledby="request-heading"
-      className="grain relative isolate overflow-hidden bg-obsidian py-24 text-ivory sm:py-28 lg:py-36"
+      className="grain relative isolate scroll-mt-28 overflow-hidden bg-obsidian py-24 text-ivory sm:scroll-mt-32 sm:py-28 lg:py-36"
     >
       <span id="concierge" aria-hidden="true" className="pointer-events-none absolute top-0" />
       <div

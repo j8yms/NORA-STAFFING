@@ -111,7 +111,7 @@ export function Hero() {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="grain relative isolate min-h-[92vh] overflow-hidden bg-primary pt-[136px] text-ivory sm:pt-[146px] lg:pt-[148px]"
+      className="grain relative isolate min-h-[92vh] overflow-hidden bg-primary pt-[132px] text-ivory sm:pt-[142px] lg:pt-[112px] 2xl:pt-[140px]"
     >
       {/* Atmosphere: deep emerald with a warm gold spotlight */}
       <div
@@ -129,13 +129,13 @@ export function Hero() {
         NORA
       </span>
 
-      <div className="relative z-10 mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-12 px-5 pb-16 pt-8 sm:px-8 sm:pb-20 sm:pt-10 lg:grid-cols-12 lg:items-start lg:gap-10 lg:px-12 lg:pb-20 lg:pt-4">
+      <div className="relative z-10 mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-10 px-5 pb-14 pt-6 sm:px-8 sm:pb-18 sm:pt-8 lg:grid-cols-12 lg:items-start lg:gap-8 lg:px-12 lg:pb-10 lg:pt-2 xl:gap-10 xl:pb-20 xl:pt-4">
         {/* Editorial copy */}
         <motion.div
           variants={container}
           initial="hidden"
           animate="show"
-          className="flex flex-col justify-center lg:col-span-7 lg:pt-3"
+          className="flex flex-col justify-center lg:col-span-7 lg:pt-2 xl:pt-3"
         >
           <motion.div variants={fadeUp} className="w-fit">
             <p className="inline-flex items-center gap-2.5 rounded-full border border-[rgba(216,176,92,0.35)] bg-obsidian/35 px-4 py-2 font-sans text-[9px] font-medium uppercase tracking-[0.22em] text-gold-light backdrop-blur-sm sm:text-[10px]">
@@ -149,14 +149,14 @@ export function Hero() {
 
           <motion.p
             variants={fadeUp}
-            className="mt-5 font-sans text-[10px] font-medium uppercase tracking-[0.24em] text-gold-light/85 sm:text-[11px]"
+            className="mt-5 font-sans text-[10px] font-medium uppercase tracking-[0.24em] text-gold-light/85 sm:text-[11px] lg:mt-4"
           >
             Trusted Hands. Peace of Mind.
           </motion.p>
 
           <h1
             id="hero-heading"
-            className="mt-6 font-display text-[clamp(2.15rem,9vw,2.85rem)] font-medium leading-[0.94] tracking-[-0.028em] text-ivory sm:text-[clamp(3.3rem,6.2vw,5rem)] lg:text-[clamp(3.6rem,4.8vw,5rem)]"
+            className="mt-6 font-display text-[clamp(2.15rem,9vw,2.85rem)] font-medium leading-[0.94] tracking-[-0.028em] text-ivory sm:text-[clamp(3.3rem,6.2vw,5rem)] lg:mt-5 lg:text-[clamp(3.35rem,4.5vw,4.7rem)] xl:text-[clamp(3.6rem,4.8vw,5rem)]"
           >
             <span className="-mb-[0.1em] block overflow-hidden pb-[0.1em]">
               <motion.span variants={lineReveal} className="block will-change-transform">
@@ -184,12 +184,12 @@ export function Hero() {
 
           {/* Signature illustrated NORA portrait — immediately below the headline on mobile */}
           <motion.div variants={fadeUp} className="mt-5 lg:hidden">
-            <ShelterEmblem className="aspect-[16/6.5] w-full" />
+            <ShelterEmblem className="aspect-[16/8.8] w-full sm:aspect-[16/7.5]" />
           </motion.div>
 
           <motion.p
             variants={fadeUp}
-            className="mt-6 max-w-[36rem] font-sans text-[14.5px] font-light leading-[1.8] text-ivory-muted/90 sm:mt-7 sm:text-[16px]"
+            className="mt-6 max-w-[36rem] font-sans text-[14.5px] font-light leading-[1.8] text-ivory-muted/90 sm:mt-7 sm:text-[16px] lg:mt-5"
           >
             NORA is a Nairobi, Kenya-based private domestic staffing agency
             connecting Kenyan households with rigorously vetted nannies,
@@ -199,7 +199,7 @@ export function Hero() {
 
           <motion.div
             variants={fadeUp}
-            className="mt-8 flex flex-col items-stretch gap-3.5 sm:flex-row sm:items-center sm:gap-4 md:mt-10"
+            className="mt-8 flex flex-col items-stretch gap-3.5 sm:flex-row sm:items-center sm:gap-4 md:mt-10 lg:mt-7"
           >
             <Magnetic strength={0.16} className="inline-flex w-full sm:w-auto">
               <a
@@ -236,7 +236,7 @@ export function Hero() {
 
           <motion.dl
             variants={fadeUp}
-            className="mt-10 grid max-w-[36rem] grid-cols-3 gap-4 border-t border-[rgba(216,176,92,0.22)] pt-6 sm:gap-6"
+            className="mt-10 grid max-w-[36rem] grid-cols-3 gap-4 border-t border-[rgba(216,176,92,0.22)] pt-6 sm:gap-6 lg:mt-8 lg:pt-5"
           >
             {heroStats.map((stat) => (
               <div key={stat.label}>
@@ -263,16 +263,16 @@ export function Hero() {
           className="relative lg:col-span-5"
         >
           {/* Compact nanny-and-child shelter crest overlapping the roofline apex */}
-          <div className="absolute -left-5 -top-5 z-40 hidden h-[112px] w-[152px] overflow-hidden rounded-[16px] border border-[rgba(216,176,92,0.55)] bg-[radial-gradient(ellipse_75%_75%_at_50%_45%,rgba(8,44,31,0.65)_0%,rgba(4,26,18,0.9)_100%)] shadow-[0_22px_50px_-20px_rgba(0,0,0,0.95)] lg:flex xl:-left-6 xl:-top-6 xl:h-[122px] xl:w-[168px]">
+          <div className="pointer-events-none absolute -left-2 -top-10 z-40 hidden h-[68px] w-[96px] overflow-hidden rounded-[12px] border border-[rgba(216,176,92,0.55)] bg-[radial-gradient(ellipse_75%_75%_at_50%_45%,rgba(8,44,31,0.72)_0%,rgba(4,26,18,0.92)_100%)] shadow-[0_22px_50px_-20px_rgba(0,0,0,0.95)] lg:flex 2xl:-left-6 2xl:-top-6 2xl:h-[122px] 2xl:w-[168px]">
             <Image
               src="/brand/nora-emblem.png"
               alt="NORA illustrated emblem: a nanny holding a child beneath a gold shelter roof"
               fill
               priority
               sizes="170px"
-              className="object-contain object-center px-2 pb-5 pt-1.5"
+              className="object-contain object-center px-1 pb-3.5 pt-1 2xl:px-2 2xl:pb-5 2xl:pt-1.5"
             />
-            <span className="absolute inset-x-0 bottom-1.5 z-10 text-center font-sans text-[6.5px] font-medium uppercase tracking-[0.24em] text-gold-light/85">
+            <span className="absolute inset-x-0 bottom-0.5 z-10 text-center font-sans text-[4.5px] font-medium uppercase tracking-[0.14em] text-gold-light/85 2xl:bottom-1.5 2xl:text-[6.5px] 2xl:tracking-[0.24em]">
               Nairobi • Kenya
             </span>
           </div>
@@ -284,7 +284,7 @@ export function Hero() {
             />
 
             {/* Uniformed NORA portrait framed by a subtle roofline */}
-            <div className="relative h-[198px] overflow-hidden bg-primary sm:h-[224px] lg:h-[196px] xl:h-[210px]">
+            <div className="relative h-[198px] overflow-hidden bg-primary sm:h-[224px] lg:h-[132px] xl:h-[140px] 2xl:h-[204px]">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={rolePortraits[activeRole.id].src}
@@ -349,14 +349,14 @@ export function Hero() {
             </div>
 
             {/* Overlapping frosted glass panel */}
-            <div className="relative z-10 -mt-5 rounded-t-[20px] border-t border-gold/25 bg-surface/75 p-4 backdrop-blur-2xl sm:p-6 lg:p-5 xl:p-6">
+            <div className="relative z-10 -mt-5 rounded-t-[20px] border-t border-gold/25 bg-surface/75 p-4 backdrop-blur-2xl sm:p-6 lg:p-4 lg:pb-3 xl:p-4 xl:pb-3 2xl:p-6">
               <div className="relative z-10">
 
               {/* Role pills */}
               <div
                 role="group"
                 aria-label="Preview a role"
-                className="mt-4 grid grid-cols-3 gap-1.5 rounded-full border border-gold/20 bg-obsidian/35 p-1.5 lg:mt-3"
+                className="mt-4 grid grid-cols-3 gap-1.5 rounded-full border border-gold/20 bg-obsidian/35 p-1.5 lg:mt-1 xl:mt-1 2xl:mt-3"
               >
                 {heroRoles.map((role) => {
                   const selected = role.id === activeRole.id;
@@ -393,7 +393,7 @@ export function Hero() {
               {/* Animated role detail */}
               <div
                 aria-live="polite"
-                className="relative mt-5 min-h-[320px] sm:min-h-[296px] lg:mt-3.5 lg:min-h-[252px] xl:min-h-[248px]"
+                className="relative mt-5 min-h-[320px] sm:min-h-[296px] lg:mt-2 lg:min-h-[188px] xl:min-h-[194px] 2xl:mt-3.5 2xl:min-h-[244px]"
               >
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div
@@ -454,16 +454,16 @@ export function Hero() {
               </div>
 
               {/* Availability metric + shortlist action */}
-              <div className="mt-4 flex flex-col gap-4 border-t border-[rgba(216,176,92,0.22)] pt-4 sm:flex-row sm:items-center sm:justify-between lg:mt-3 lg:pt-3.5">
+              <div className="mt-4 flex flex-col gap-3 border-t border-[rgba(216,176,92,0.22)] pt-4 sm:flex-row sm:items-center sm:justify-between lg:mt-2 lg:gap-2 lg:pt-2.5 2xl:mt-3 2xl:gap-4 2xl:pt-3.5">
                 <div className="flex items-center gap-3">
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-gold/30 bg-obsidian/30 text-gold-light">
                     <Clock aria-hidden="true" size={17} strokeWidth={1.25} />
                   </span>
                   <div>
-                    <p className="font-display text-[1.55rem] font-medium italic leading-none">
+                    <p className="font-display text-[1.4rem] font-medium italic leading-none 2xl:text-[1.55rem]">
                       <GoldText>{activeRole.availability}</GoldText>
                     </p>
-                    <p className="mt-1.5 font-sans text-[8.5px] font-medium uppercase tracking-[0.16em] text-ivory-muted/75">
+                    <p className="mt-1 font-sans text-[7.5px] font-medium uppercase tracking-[0.16em] text-ivory-muted/75 2xl:mt-1.5 2xl:text-[8.5px]">
                       {activeRole.availabilityNote}
                     </p>
                   </div>
