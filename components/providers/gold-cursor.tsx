@@ -69,6 +69,13 @@ export function GoldCursor() {
 
       const target = event.target as Element | null;
 
+      const suppressed = target?.closest("[data-cursor-suppress]");
+      if (suppressed) {
+        setMode("default");
+        setLabel("");
+        return;
+      }
+
       const labelled = target?.closest<HTMLElement>("[data-cursor-label]");
       if (labelled) {
         setMode("label");
