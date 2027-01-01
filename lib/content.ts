@@ -324,7 +324,16 @@ export const audienceOptions = [
   { value: "professional", label: "Professional applying" },
 ] as const;
 
-export const roleNeededOptions = NORA_ROLES.map((r) => r.ctaRole);
+export const roleNeededOptions = [
+  "Nanny",
+  "Housegirl",
+  "Caregiver",
+  "Housekeeper",
+  "Cook",
+  "Cleaner",
+] as const;
+
+export type RoleNeededOption = (typeof roleNeededOptions)[number];
 
 export const employmentTypeOptions = [
   "Live-in",
