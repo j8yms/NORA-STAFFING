@@ -25,23 +25,15 @@ import { Magnetic } from "@/components/ui/magnetic";
 
 const container: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.09, delayChildren: 0.12 } },
+  show: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } },
 };
 
 const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 16 },
   show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-const lineReveal: Variants = {
-  hidden: { y: "112%" },
-  show: {
-    y: "0%",
-    transition: { duration: 0.95, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -199,13 +191,13 @@ function ProPanel({
           : undefined
       }
     >
-      <div className={`relative ${desktop ? "h-[430px] xl:h-[470px] 2xl:h-[520px]" : "h-[390px] sm:h-[440px]"}`}>
+      <div className={`relative ${desktop ? "h-full" : "h-[420px] sm:h-[460px]"}`}>
         {/* Middle wrapper: lift/scale only (no layout animation) */}
         <div
           className="absolute inset-0 transition-transform duration-[620ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
           style={{
             transform: active ? "scale(1.04) translateY(-4px)" : "scale(0.985) translateY(0px)",
-            transformOrigin: "center 35%",
+            transformOrigin: "center 32%",
             willChange: "transform",
           }}
         >
@@ -214,13 +206,13 @@ function ProPanel({
             className={active && !reduceMotion ? "absolute inset-0 animate-[hero-breathe_4s_ease-in-out_infinite]" : "absolute inset-0"}
           >
             {/* Fixed-width image layer centered in panel so flex resize clips, not re-crops */}
-            <div className="absolute inset-y-0 left-1/2 w-[max(100%,34rem)] -translate-x-1/2 xl:w-[max(100%,38rem)]">
+            <div className="absolute inset-y-0 left-1/2 w-[max(100%,30rem)] -translate-x-1/2 xl:w-[max(100%,31rem)]">
               <Image
                 src={pro.image}
                 alt={`NORA ${pro.label.toLowerCase()} professional in uniform - ${pro.tagline}`}
                 fill
                 priority={pro.id === "nanny" || pro.id === "housekeeper"}
-                sizes={desktop ? "(min-width: 1280px) 620px, (min-width: 1024px) 560px, 100vw" : "(min-width: 640px) 80vw, 92vw"}
+                sizes={desktop ? "(min-width: 1280px) 520px, (min-width: 1024px) 500px, 100vw" : "(min-width: 640px) 80vw, 92vw"}
                 className={`object-cover ${pro.objectPosition}`}
               />
             </div>
@@ -228,21 +220,12 @@ function ProPanel({
         </div>
 
         {/* top/bottom atmosphere */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(4,26,18,0.14)_0%,rgba(4,26,18,0.02)_28%,rgba(4,26,18,0.28)_58%,rgba(4,26,18,0.92)_100%)]" />
-        <div aria-hidden="true" className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${active ? "opacity-100" : "opacity-0"} bg-[radial-gradient(ellipse_70%_45%_at_50%_18%,rgba(216,176,92,0.2)_0%,transparent_72%)]`} />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(4,26,18,0.12)_0%,rgba(4,26,18,0.02)_26%,rgba(4,26,18,0.24)_58%,rgba(4,26,18,0.9)_100%)]" />
+        <div aria-hidden="true" className={`pointer-events-none absolute inset-0 transition-opacity duration-500 ${active ? "opacity-100" : "opacity-0"} bg-[radial-gradient(ellipse_70%_45%_at_50%_16%,rgba(216,176,92,0.2)_0%,transparent_72%)]`} />
         {/* gold sheen */}
         <div aria-hidden="true" className={`pointer-events-none absolute -inset-y-10 -left-1/2 w-1/3 rotate-[18deg] bg-[linear-gradient(90deg,transparent,rgba(244,217,148,0.14),transparent)] transition-opacity duration-500 ${active && !reduceMotion ? "opacity-100 animate-[hero-sheen_3.2s_ease-in-out_infinite]" : "opacity-0"}`} />
         {/* active rim */}
         <div aria-hidden="true" className={`pointer-events-none absolute inset-0 rounded-[20px] ring-1 ring-inset transition-all duration-500 ${active ? "ring-gold/45" : "ring-transparent"}`} />
-
-        {/* compact side label for inactive desktop panels */}
-        {desktop && !active && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-[5.75rem] z-10 flex justify-center px-2">
-            <span className="rounded-full border border-[rgba(216,176,92,0.24)] bg-obsidian/30 px-3 py-1.5 font-sans text-[8px] font-semibold uppercase tracking-[0.2em] text-ivory/90 backdrop-blur-sm">
-              {pro.label}
-            </span>
-          </div>
-        )}
 
         <PanelBadge pro={pro} active={active} onRequest={onRequest} />
       </div>
@@ -285,69 +268,79 @@ export function Hero() {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="grain relative isolate overflow-hidden bg-primary pt-[108px] text-ivory sm:pt-[114px] lg:pt-[118px]"
+      className="grain relative isolate overflow-hidden bg-primary pt-[130px] text-ivory sm:pt-[134px] lg:pt-[140px]"
       onMouseLeave={() => {
         setPaused(false);
       }}
     >
       {/* Atmosphere */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_8%,rgba(216,176,92,0.16)_0%,rgba(216,176,92,0.03)_35%,transparent_68%),linear-gradient(180deg,#041a12_0%,#082c1f_38%,#0a2f22_100%)]" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_8%,rgba(216,176,92,0.15)_0%,rgba(216,176,92,0.03)_35%,transparent_68%),linear-gradient(180deg,#041a12_0%,#082c1f_38%,#0a2f22_100%)]" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-grid-hairline opacity-25 [mask-image:linear-gradient(to_bottom,transparent,black_18%,black_82%,transparent)]" />
       <span aria-hidden="true" className="pointer-events-none absolute -bottom-[4vw] left-1/2 -translate-x-1/2 select-none whitespace-nowrap font-display text-[24vw] font-medium leading-none tracking-[0.08em] text-ivory/[0.035]">NORA</span>
 
-      <div className="relative z-10 mx-auto w-full max-w-[1560px] px-4 pb-0 pt-1 sm:px-6 lg:px-10 lg:pt-0">
-        {/* Canopy / headline */}
-        <motion.div variants={container} initial="hidden" animate="show" className="relative mx-auto max-w-[900px] text-center">
-          <motion.div variants={fadeUp} className="mx-auto mb-2.5 flex justify-center">
-            <div className="relative h-[58px] w-[108px] overflow-hidden rounded-[14px] border border-[rgba(216,176,92,0.5)] bg-[radial-gradient(ellipse_75%_75%_at_50%_45%,rgba(8,44,31,0.72)_0%,rgba(4,26,18,0.92)_100%)] shadow-[0_20px_45px_-20px_rgba(0,0,0,0.9)] sm:h-[66px] sm:w-[122px]">
-              <Image src="/brand/nora-emblem.png" alt="NORA illustrated emblem: a nanny holding a child beneath a gold shelter roof" fill priority sizes="122px" className="object-contain object-center px-2 pb-4 pt-1.5" />
-              <span className="absolute inset-x-0 bottom-1 z-10 text-center font-sans text-[5.5px] font-medium uppercase tracking-[0.22em] text-gold-light/85 sm:text-[6px]">NAIROBI &bull; KENYA</span>
+      <div className="relative z-10 mx-auto w-full max-w-[1560px] px-0 pb-0 pt-1 sm:px-0 lg:pt-0.5">
+        {/* Compact arched canopy */}
+        <motion.div
+          variants={container}
+          initial="hidden"
+          animate="show"
+          className="relative mx-auto rounded-b-[36px] border-b border-[rgba(216,176,92,0.45)] bg-[linear-gradient(180deg,rgba(4,26,18,0.9)_0%,rgba(8,44,31,0.5)_70%,rgba(8,44,31,0.12)_100%)] px-4 pb-2.5 pt-1 shadow-[0_24px_60px_-38px_rgba(0,0,0,0.95)] sm:rounded-b-[44px] sm:px-6 lg:px-10 lg:pb-3"
+        >
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-8 bottom-0 h-px bg-gradient-to-r from-transparent via-gold/70 to-transparent" />
+
+          {/* Top row: emblem + eyebrow + compact CTA */}
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <div className="flex items-center gap-3">
+              <motion.div variants={fadeUp} className="relative h-[46px] w-[86px] shrink-0 overflow-hidden rounded-[12px] border border-[rgba(216,176,92,0.5)] bg-[radial-gradient(ellipse_75%_75%_at_50%_45%,rgba(8,44,31,0.72)_0%,rgba(4,26,18,0.92)_100%)] shadow-[0_14px_32px_-18px_rgba(0,0,0,0.9)] sm:h-[50px] sm:w-[94px]">
+                <Image src="/brand/nora-emblem.png" alt="NORA illustrated emblem: a nanny holding a child beneath a gold shelter roof" fill priority sizes="94px" className="object-contain object-center px-1.5 pb-3.5 pt-1" />
+                <span className="absolute inset-x-0 bottom-0.5 z-10 text-center font-sans text-[5.5px] font-medium uppercase tracking-[0.2em] text-gold-light/85">NAIROBI &bull; KENYA</span>
+              </motion.div>
+
+              <motion.p variants={fadeUp} className="inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 font-sans text-[8px] font-medium uppercase tracking-[0.2em] text-gold-light sm:text-[9px] lg:text-[10px]">
+                <span aria-hidden="true" className="size-1.5 animate-pulse-soft rounded-full bg-gold" />
+                Our Professionals, Your Peace of Mind
+                <span aria-hidden="true" className="text-gold/45">&bull;</span>
+                Nairobi &bull; Kenya
+              </motion.p>
             </div>
-          </motion.div>
 
-          <motion.p variants={fadeUp} className="inline-flex items-center gap-2.5 rounded-full border border-[rgba(216,176,92,0.35)] bg-obsidian/25 px-3.5 py-1.5 font-sans text-[8.5px] font-medium uppercase tracking-[0.2em] text-gold-light backdrop-blur-sm sm:text-[9px]">
-            <span aria-hidden="true" className="size-1.5 animate-pulse-soft rounded-full bg-gold" />
-            Our Professionals, Your Peace of Mind
-          </motion.p>
+            <motion.div variants={fadeUp} className="ml-auto">
+              <Magnetic strength={0.12} className="inline-flex">
+                <a
+                  href="#request"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    startEnquiry(active.requestRole, "family");
+                  }}
+                  className="group inline-flex min-h-[38px] items-center justify-center gap-2 rounded-full bg-gold px-5 py-2 font-sans text-[9px] font-semibold uppercase tracking-[0.16em] text-obsidian shadow-[0_18px_40px_-20px_rgba(216,176,92,0.85)] transition-colors duration-500 hover:bg-gold-light sm:min-h-[40px] sm:px-6 sm:text-[9.5px]"
+                >
+                  Request Staff
+                  <ArrowUpRight aria-hidden="true" size={13} strokeWidth={1.6} className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+              </Magnetic>
+            </motion.div>
+          </div>
 
-          <h1 id="hero-heading" className="mt-3 font-display text-[clamp(1.9rem,6.5vw,4rem)] font-medium leading-[0.92] tracking-[-0.03em] text-ivory lg:text-[clamp(2.35rem,3.5vw,3.7rem)] xl:text-[clamp(2.6rem,3.5vw,4rem)]">
-            <span className="-mb-[0.1em] block overflow-hidden pb-[0.1em]">
-              <motion.span variants={lineReveal} className="block will-change-transform">
-                <GoldText as="em" className="pr-[0.04em] font-normal italic tracking-[-0.02em]">Exceptional</GoldText> People.
-              </motion.span>
-            </span>{" "}
-            <span className="-mb-[0.12em] block overflow-hidden pb-[0.12em]">
-              <motion.span variants={lineReveal} className="block will-change-transform">
-                <GoldText as="em" className="pr-[0.04em] font-normal italic tracking-[-0.02em]">Exceptional</GoldText> Homes.
-              </motion.span>
-            </span>
-          </h1>
-
-          <motion.p variants={fadeUp} className="mx-auto mt-3 max-w-[40rem] font-sans text-[13px] font-light leading-[1.7] text-ivory-muted/90 sm:text-[14px]">
-            NORA is a Nairobi, Kenya-based private domestic staffing agency connecting Kenyan households with rigorously vetted nannies, housegirls, and caregivers &mdash; placed with discretion, warmth, and the dignity every professional deserves.
-          </motion.p>
-
-          <motion.div variants={fadeUp} className="mt-4 flex flex-col items-center justify-center gap-2.5 sm:flex-row">
-            <Magnetic strength={0.14} className="inline-flex w-full sm:w-auto">
-              <a href="#request" onClick={(e) => { e.preventDefault(); startEnquiry(active.requestRole, "family"); }} className="group inline-flex min-h-[46px] w-full items-center justify-center gap-3 rounded-full bg-gold px-7 py-3 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-obsidian shadow-[0_24px_55px_-24px_rgba(216,176,92,0.85)] transition-colors duration-500 hover:bg-gold-light sm:w-auto">
-                Request a Curated Shortlist
-                <ArrowUpRight aria-hidden="true" size={15} strokeWidth={1.5} className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </a>
-            </Magnetic>
-            <p className="font-sans text-[9px] font-medium uppercase tracking-[0.2em] text-ivory-muted/70">
-              Hover or tap a professional
-            </p>
-          </motion.div>
+          {/* Bottom row: brand tagline + one concise Nairobi line */}
+          <div className="mt-2 flex flex-col gap-1 lg:flex-row lg:items-baseline lg:justify-between lg:gap-8">
+            <h1 id="hero-heading" className="font-display text-[clamp(1.5rem,5vw,2rem)] font-medium leading-[1.02] tracking-[-0.025em] text-ivory lg:text-[clamp(1.9rem,3.2vw,2.6rem)]">
+              <GoldText as="em" className="pr-[0.03em] font-normal italic tracking-[-0.015em]">Exceptional</GoldText> People.{" "}
+              <GoldText as="em" className="pr-[0.03em] font-normal italic tracking-[-0.015em]">Exceptional</GoldText> Homes.
+            </h1>
+            <motion.p variants={fadeUp} className="max-w-[36rem] font-sans text-[10px] font-light leading-[1.5] text-ivory-muted/85 sm:text-[11px] lg:text-right">
+              Nairobi, Kenya-based private domestic staffing &mdash; vetted nannies, housegirls &amp; caregivers placed with warmth and dignity.
+            </motion.p>
+          </div>
         </motion.div>
 
-        {/* Desktop lineup */}
+        {/* Dominant desktop lineup */}
         <motion.div
           variants={fadeUp}
           initial="hidden"
           animate="show"
           ref={stageRef}
           data-cursor-suppress
-          className="mx-auto mt-4 hidden max-w-[1480px] gap-2.5 lg:flex xl:gap-3"
+          className="mx-auto mt-2.5 hidden h-[calc(100vh-305px)] min-h-[62vh] max-h-[66vh] max-w-[1480px] items-stretch gap-2.5 px-4 lg:flex xl:gap-3 xl:px-6"
           onPointerMove={handleStagePointerMove}
           onPointerEnter={() => setPaused(true)}
           onPointerLeave={() => {
@@ -376,15 +369,15 @@ export function Hero() {
         </motion.div>
 
         {/* Mobile/tablet lineup */}
-        <div className="mt-4 lg:hidden" onTouchStart={() => setPaused(true)} onTouchEnd={() => setPaused(false)}>
-          <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0">
+        <div className="mt-2.5 lg:hidden" onTouchStart={() => setPaused(true)} onTouchEnd={() => setPaused(false)}>
+          <div className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0">
             {LINEUP_PROFESSIONALS.map((pro, index) => (
               <button
                 key={pro.id}
                 type="button"
                 onClick={() => activate(index)}
                 aria-pressed={index === activeIndex}
-                className={`min-h-[44px] shrink-0 rounded-full border px-4 py-2 font-sans text-[9px] font-semibold uppercase tracking-[0.14em] transition-all duration-300 ${
+                className={`min-h-[40px] shrink-0 rounded-full border px-3.5 py-1.5 font-sans text-[8.5px] font-semibold uppercase tracking-[0.14em] transition-all duration-300 ${
                   index === activeIndex
                     ? "border-gold bg-gold text-obsidian"
                     : "border-[rgba(216,176,92,0.28)] bg-obsidian/20 text-ivory-muted/85"
@@ -395,7 +388,7 @@ export function Hero() {
             ))}
           </div>
 
-          <div className="mx-auto mt-2.5 max-w-[760px]">
+          <div className="mx-auto mt-2 max-w-[760px] px-4 sm:px-6">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={active.id}
@@ -417,15 +410,15 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Trust ribbon */}
-        <div className="mt-6 border-y border-[rgba(216,176,92,0.28)] bg-[linear-gradient(90deg,rgba(4,26,18,0.88)_0%,rgba(8,44,31,0.78)_50%,rgba(4,26,18,0.88)_100%)] px-4 py-4 backdrop-blur-sm sm:px-6">
-          <div className="mx-auto grid max-w-[1480px] grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        {/* Slim trust ribbon */}
+        <div className="mt-3 border-y border-[rgba(216,176,92,0.28)] bg-[linear-gradient(90deg,rgba(4,26,18,0.88)_0%,rgba(8,44,31,0.78)_50%,rgba(4,26,18,0.88)_100%)] px-4 py-2.5 backdrop-blur-sm sm:px-6">
+          <div className="mx-auto grid max-w-[1480px] grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-4">
             {trustBadges.map(({ label, icon: Icon }) => (
-              <div key={label} className="flex items-center gap-3 px-1 py-1">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-gold/35 bg-obsidian/25 text-gold-light">
-                  <Icon aria-hidden="true" size={16} strokeWidth={1.3} />
+              <div key={label} className="flex items-center gap-2.5 px-1 py-0.5">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-full border border-gold/35 bg-obsidian/25 text-gold-light">
+                  <Icon aria-hidden="true" size={14} strokeWidth={1.3} />
                 </span>
-                <span className="font-sans text-[9px] font-medium uppercase leading-[1.55] tracking-[0.16em] text-ivory/88 sm:text-[10px]">
+                <span className="font-sans text-[8.5px] font-medium uppercase leading-[1.45] tracking-[0.15em] text-ivory/88 sm:text-[9.5px]">
                   {label}
                 </span>
               </div>
