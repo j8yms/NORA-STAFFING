@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
-  AnimatePresence,
   motion,
   useReducedMotion,
   type Variants,
@@ -19,9 +18,18 @@ import {
 } from "lucide-react";
 
 import { LINEUP_PROFESSIONALS, type LineupProfessional } from "@/lib/roles";
+import { buildWhatsAppUrl, requestWhatsAppMessage } from "@/lib/config";
 import { useEnquiry } from "@/components/providers/enquiry-provider";
 import { GoldText } from "@/components/ui/gold-text";
 import { Magnetic } from "@/components/ui/magnetic";
+
+const POSTER_HOTSPOTS: { role: LineupProfessional["requestRole"]; label: string; left: number; width: number }[] = [
+  { role: "Housekeeper", label: "Housekeepers", left: 3.4, width: 18.2 },
+  { role: "Nanny", label: "Nannies", left: 22.0, width: 18.2 },
+  { role: "Cook", label: "Cooks", left: 40.6, width: 18.2 },
+  { role: "Caregiver", label: "Caregivers", left: 59.2, width: 18.2 },
+  { role: "Cleaner", label: "Cleaners", left: 77.8, width: 18.8 },
+];
 
 const container: Variants = {
   hidden: {},
@@ -268,7 +276,7 @@ export function Hero() {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="grain relative isolate overflow-hidden bg-primary pt-[130px] text-ivory sm:pt-[134px] lg:pt-[140px]"
+      className="grain relative isolate overflow-hidden bg-primary pt-[126px] text-ivory sm:pt-[130px] lg:pt-[140px]"
       onMouseLeave={() => {
         setPaused(false);
       }}
@@ -279,12 +287,12 @@ export function Hero() {
       <span aria-hidden="true" className="pointer-events-none absolute -bottom-[4vw] left-1/2 -translate-x-1/2 select-none whitespace-nowrap font-display text-[24vw] font-medium leading-none tracking-[0.08em] text-ivory/[0.035]">NORA</span>
 
       <div className="relative z-10 mx-auto w-full max-w-[1560px] px-0 pb-0 pt-1 sm:px-0 lg:pt-0.5">
-        {/* Compact arched canopy */}
+        {/* Compact arched canopy (desktop) */}
         <motion.div
           variants={container}
           initial="hidden"
           animate="show"
-          className="relative mx-auto rounded-b-[36px] border-b border-[rgba(216,176,92,0.45)] bg-[linear-gradient(180deg,rgba(4,26,18,0.9)_0%,rgba(8,44,31,0.5)_70%,rgba(8,44,31,0.12)_100%)] px-4 pb-2.5 pt-1 shadow-[0_24px_60px_-38px_rgba(0,0,0,0.95)] sm:rounded-b-[44px] sm:px-6 lg:px-10 lg:pb-3"
+          className="relative mx-auto hidden rounded-b-[36px] border-b border-[rgba(216,176,92,0.45)] bg-[linear-gradient(180deg,rgba(4,26,18,0.9)_0%,rgba(8,44,31,0.5)_70%,rgba(8,44,31,0.12)_100%)] px-4 pb-2.5 pt-1 shadow-[0_24px_60px_-38px_rgba(0,0,0,0.95)] sm:rounded-b-[44px] sm:px-6 lg:block lg:px-10 lg:pb-3"
         >
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-8 bottom-0 h-px bg-gradient-to-r from-transparent via-gold/70 to-transparent" />
 
@@ -368,50 +376,82 @@ export function Hero() {
           ))}
         </motion.div>
 
-        {/* Mobile/tablet lineup */}
-        <div className="mt-2.5 lg:hidden" onTouchStart={() => setPaused(true)} onTouchEnd={() => setPaused(false)}>
-          <div className="no-scrollbar -mx-4 flex gap-1.5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0">
-            {LINEUP_PROFESSIONALS.map((pro, index) => (
-              <button
-                key={pro.id}
-                type="button"
-                onClick={() => activate(index)}
-                aria-pressed={index === activeIndex}
-                className={`min-h-[40px] shrink-0 rounded-full border px-3.5 py-1.5 font-sans text-[8.5px] font-semibold uppercase tracking-[0.14em] transition-all duration-300 ${
-                  index === activeIndex
-                    ? "border-gold bg-gold text-obsidian"
-                    : "border-[rgba(216,176,92,0.28)] bg-obsidian/20 text-ivory-muted/85"
-                }`}
-              >
-                {pro.label}
-              </button>
-            ))}
-          </div>
+        {/* Mobile poster-first hero */}
+        <div className="mx-auto max-w-[760px] px-4 pb-5 sm:px-6 lg:hidden">
+          <motion.p
+            variants={fadeUp}
+            initial="hidden"
+            animate="show"
+            className="mx-auto max-w-[28rem] text-center font-sans text-[8px] font-medium uppercase leading-[1.7] tracking-[0.2em] text-gold-light sm:text-[9px]"
+          >
+            <span aria-hidden="true" className="mr-2 inline-block size-1.5 align-middle animate-pulse-soft rounded-full bg-gold" />
+            Our Professionals, Your Peace of Mind
+            <span aria-hidden="true" className="mx-1.5 text-gold/45">&bull;</span>
+            Nairobi &bull; Kenya
+          </motion.p>
 
-          <div className="mx-auto mt-2 max-w-[760px] px-4 sm:px-6">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={active.id}
-                initial={reduceMotion ? { opacity: 1 } : { opacity: 0, x: 18 }}
-                animate={reduceMotion ? { opacity: 1 } : { opacity: 1, x: 0 }}
-                exit={reduceMotion ? { opacity: 0 } : { opacity: 0, x: -18 }}
-                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <ProPanel
-                  pro={active}
-                  active
-                  reduceMotion={reduceMotion}
-                  onActivate={() => {}}
-                  onRequest={() => requestRole(active.requestRole)}
-                  desktop={false}
-                />
-              </motion.div>
-            </AnimatePresence>
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            animate="show"
+            className="relative mx-auto mt-3 overflow-hidden rounded-2xl border border-[rgba(216,176,92,0.55)] bg-[#041a12] shadow-[0_24px_70px_-28px_rgba(0,0,0,0.95),0_0_0_1px_rgba(216,176,92,0.12)]"
+          >
+            <Image
+              src="/images/nora/nora-poster.jpg"
+              alt="NORA Domestic Staffing Agency professionals in Nairobi, Kenya: housekeeper, nanny, cook, caregiver, and cleaner in uniform"
+              width={1400}
+              height={1750}
+              priority
+              sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1023px) min(760px, calc(100vw - 3rem)), 760px"
+              className="mx-auto block h-auto max-h-[58svh] w-full object-contain sm:max-h-[62svh]"
+            />
+            {/* Accessible tap hotspots aligned to the 5 women */}
+            <div className="absolute inset-x-0 top-[10%] bottom-[9%] z-10 flex">
+              {POSTER_HOTSPOTS.map((spot) => (
+                <button
+                  key={spot.role}
+                  type="button"
+                  aria-label={`Request a ${spot.role.toLowerCase()}`}
+                  onClick={() => requestRole(spot.role)}
+                  className="h-full rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-inset"
+                  style={{ position: "absolute", left: `${spot.left}%`, width: `${spot.width}%`, top: 0, bottom: 0 }}
+                >
+                  <span className="sr-only">Request a {spot.label.replace(/s$/, "").toLowerCase()}</span>
+                </button>
+              ))}
+            </div>
+          </motion.div>
+
+          <p className="mt-2.5 text-center font-sans text-[9px] font-medium uppercase tracking-[0.16em] text-ivory-muted/65">
+            Tap a professional to request
+          </p>
+
+          <div className="mt-4 flex flex-col gap-3">
+            <a
+              href="#request"
+              onClick={(e) => {
+                e.preventDefault();
+                startEnquiry(active.requestRole, "family");
+              }}
+              className="group inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-obsidian shadow-[0_18px_40px_-20px_rgba(216,176,92,0.85)] transition-colors duration-300 hover:bg-gold-light"
+            >
+              Request Staff
+              <ArrowUpRight aria-hidden="true" size={14} strokeWidth={1.6} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
+            <a
+              href={buildWhatsAppUrl(requestWhatsAppMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-gold-light underline decoration-gold/35 underline-offset-4 transition-colors duration-300 hover:text-gold"
+            >
+              WhatsApp Us
+              <ArrowUpRight aria-hidden="true" size={13} strokeWidth={1.5} />
+            </a>
           </div>
         </div>
 
-        {/* Slim trust ribbon */}
-        <div className="mt-3 border-y border-[rgba(216,176,92,0.28)] bg-[linear-gradient(90deg,rgba(4,26,18,0.88)_0%,rgba(8,44,31,0.78)_50%,rgba(4,26,18,0.88)_100%)] px-4 py-2.5 backdrop-blur-sm sm:px-6">
+        {/* Slim trust ribbon (desktop; poster includes this on mobile) */}
+        <div className="mt-3 hidden border-y border-[rgba(216,176,92,0.28)] bg-[linear-gradient(90deg,rgba(4,26,18,0.88)_0%,rgba(8,44,31,0.78)_50%,rgba(4,26,18,0.88)_100%)] px-4 py-2.5 backdrop-blur-sm sm:px-6 lg:block">
           <div className="mx-auto grid max-w-[1480px] grid-cols-2 gap-2 sm:gap-4 lg:grid-cols-4">
             {trustBadges.map(({ label, icon: Icon }) => (
               <div key={label} className="flex items-center gap-2.5 px-1 py-0.5">
